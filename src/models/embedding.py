@@ -12,13 +12,9 @@ class EmbeddingModel:
 
     def encode(self, texts: List[str], show_progress_bar: bool = False) -> List[List[float]]:
         """
-        Embeds a list of texts with normalization.
+        Embeds a list of texts.
         """
-        embeddings = self.model.encode(
-            texts, 
-            show_progress_bar=show_progress_bar,
-            normalize_embeddings=True
-        )
+        embeddings = self.model.encode(texts, show_progress_bar=show_progress_bar)
         
         # Ensure it returns list of lists (if it returns user numpy array)
         if hasattr(embeddings, "tolist"):
