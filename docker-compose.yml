@@ -1,56 +1,30 @@
 services:
-  app:
-    build: .
-    image: rag_lex_project:latest
-    container_name: rag_lex_app
-    ports:
-      - "8000:8000"
-    volumes:
-      # Data persistance
-      - ./data:/app/data
-      - ./models:/app/models
-      - ./vectordb:/app/vectordb
-      # Development: mount source code for live reload (optional, good for dev)
-      - ./src:/app/src
-      - ./main.py:/app/main.py
-    # Load environment variables from .env
-    env_file:
-      - .env
-    # Keep container running for interactive commands
-    tty: true
-    stdin_open: true
-    command: uvicorn src.api.app:app --host 0.0.0.0 --port 8000 --reload
-    depends_on:
-      - redis
-
-  frontend:
-    build: .
-    image: rag_lex_project:latest
-    container_name: rag_lex_frontend
-    ports:
-      - "8501:8501"
-    volumes:
-      - ./src:/app/src
-      - ./main.py:/app/main.py
-      - ./data:/app/data
-      - ./models:/app/models
-      - ./vectordb:/app/vectordb
-    env_file:
-      - .env
+  api:
+    build: { context: ., target: api }
+    ports: ["${API_PORT:-8000}:8000"]
     environment:
-      - API_URL=http://app:8000
-    command: streamlit run src/ui/app.py --server.address 0.0.0.0 --server.port 8501
-    depends_on:
-      - app
+      REDIS_URL: redis://redis:6379/0
+      LLAMA_N_GPU_LAYERS: "0"
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data
+      - ./index:/app/index
+      - hf_cache:/home/app/.cache/huggingface
+    depends_on: [redis]
+    restart: unless-stopped
+
+  ui:
+    build: { context: ., target: ui }
+    ports: ["${UI_PORT:-8501}:8501"]
+    environment:
+      API_URL: http://api:8000
+    depends_on: [api]
+    restart: unless-stopped
 
   redis:
     image: redis:7-alpine
-    container_name: rag_lex_redis
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    command: redis-server --appendonly yes
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
 
 volumes:
-  redis_data:
+  hf_cache:
