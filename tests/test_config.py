@@ -1,23 +1,18 @@
-import os
-from src.utils import config
+from src.utils.config import PROJECT_ROOT, get_env, get_path_env
 
-def test_project_root():
-    assert config.PROJECT_ROOT.exists()
-    assert config.PROJECT_ROOT.name.lower() == "rag_lex_project"
 
-def test_default_config_values():
-    assert config.COLLECTION_NAME == "isap_acts"
-    assert config.LLAMA_N_CTX == 4096
+def test_values_are_cast(monkeypatch):
+    monkeypatch.setenv("X_NUMBER", "1024")
+    monkeypatch.setenv("X_FLAG", "true")
+    assert get_env("X_NUMBER", 1, int) == 1024
+    assert get_env("X_FLAG", False, bool) is True
 
-def test_env_override(monkeypatch):
-    monkeypatch.setenv("COLLECTION_NAME", "test_collection")
-    monkeypatch.setenv("LLAMA_N_CTX", "1024")
-    
-    # Reload config to pick up changes
-    # Note: This is tricky with python modules as they are cached.
-    # In a real scenario we might wrap config in a class or re-import.
-    # For this simple test, we can check if helper functions work.
-    
-    from src.utils.config import get_env
-    assert get_env("COLLECTION_NAME", "default") == "test_collection"
-    assert get_env("LLAMA_N_CTX", 2048, int) == 1024
+
+def test_empty_value_means_default(monkeypatch):
+    monkeypatch.setenv("X_NUMBER", "")
+    assert get_env("X_NUMBER", 7, int) == 7
+
+
+def test_relative_paths_start_at_project_root(monkeypatch):
+    monkeypatch.setenv("X_DIR", "some/dir")
+    assert get_path_env("X_DIR", "other") == PROJECT_ROOT / "some/dir"

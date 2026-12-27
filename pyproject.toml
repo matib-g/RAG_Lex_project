@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S608"]
+ignore = [
+    "B008",  # FastAPI declares dependencies in default arguments
+    "B905",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/database/store.py" = ["S608"]  # only "?" placeholders are interpolated
+"src/rag/prompts.py" = ["E501"]
+"tests/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]

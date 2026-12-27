@@ -1,126 +1,144 @@
-import streamlit as st
-import requests
-import os
+"""Streamlit chat for RAG Lex. Talks to the API only, it does not load any model itself."""
+
 import json
+import os
 
-# Configuration
-API_URL = os.getenv("API_URL", "http://app:8000")
-STREAM_ENDPOINT = f"{API_URL}/api/v1/query/stream"
-HEALTH_ENDPOINT = f"{API_URL}/api/v1/health"
+import requests
+import streamlit as st
 
-st.set_page_config(
-    page_title="RAG Lex - Polski System Prawny",
-    page_icon="⚖️",
-    layout="wide"
-)
+API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/") + "/api/v1"
+EXAMPLES = [
+    "Ile dni urlopu wypoczynkowego przysługuje pracownikowi?",
+    "Ile mam dni na zwrot towaru kupionego przez internet?",
+    "Komu przysługiwało świadczenie postojowe w 2020 roku?",
+    "Jaka kara grozi za znęcanie się nad zwierzętami?",
+]
 
-st.title("⚖️ RAG Lex - Inteligentny Asystent Prawny")
-st.markdown("Zadaj pytanie dotyczące polskich ustaw z 2020 roku.")
+st.set_page_config(page_title="RAG Lex", page_icon="⚖️", layout="centered")
 
-# Initialize session state
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
-# Sidebar
-with st.sidebar:
-    st.header("Informacje")
-    st.info("""
-        System wykorzystuje technikę RAG (Retrieval-Augmented Generation), 
-        aby odpowiadać na pytania w oparciu o bazę aktów prawnych Sejmu.
-    """)
-    
-    st.divider()
-    st.subheader("Ustawienia")
-    top_k = st.slider("Liczba dokumentów źródłowych (top_k)", 1, 10, 5)
-    
-    if st.button("Wyczyść historię czatu"):
-        st.session_state.messages = []
-        st.rerun()
-
-    st.divider()
-    # Health check
+@st.cache_data(ttl=15, show_spinner=False)
+def get_health() -> dict | None:
     try:
-        health = requests.get(HEALTH_ENDPOINT, timeout=2)
-        if health.status_code == 200:
-            st.success("✅ Połączono z API")
-        else:
-            st.error("⚠️ API zwróciło błąd")
-    except:
-        st.error("❌ Brak połączenia z API")
+        response = requests.get(f"{API_URL}/health", timeout=3)
+        return response.json() if response.ok else None
+    except requests.RequestException:
+        return None
 
-# Display chat history
-for msg in st.session_state.messages:
-    with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
-        
-        if msg.get("sources"):
-            with st.expander("Zobacz źródła"):
-                for source in msg["sources"]:
-                    score_val = source.get('score', 0)
-                    prob = (1 - score_val) if score_val is not None else 0.0
-                    st.markdown(f"**{source['citation']}** (Relevance: {prob:.2f})")
-                    st.text(source['text'][:500] + "...")
-                    st.divider()
 
-# Chat input
-if prompt := st.chat_input("O co chcesz zapytać?"):
-    # Display user message
-    st.session_state.messages.append({"role": "user", "content": prompt, "sources": None})
+def escape(text: str) -> str:
+    """Statutes contain characters that Markdown would interpret (lists, "$", "*")."""
+    for char in "\\*_$#<>`~":
+        text = text.replace(char, "\\" + char)
+    return text
+
+
+def render_sources(sources: list[dict]) -> None:
+    if not sources:
+        return
+    cited = [s for s in sources if s["cited"]]
+    others = [s for s in sources if not s["cited"]]
+    # When the model gave no references, show everything it was given.
+    for title, group in (("Podstawa prawna", cited), ("Inne znalezione przepisy", others)):
+        if not group:
+            continue
+        with st.expander(f"{title} ({len(group)})", expanded=False):
+            for s in group:
+                st.markdown(f"**[{s['id']}] {escape(s['label'])}** · {escape(s['act_title'])}")
+                status = s["status"] or "brak danych"
+                note = "" if s["in_force"] else " ⚠️ akt już nie obowiązuje"
+                st.caption(f"{s['journal_ref']} · status aktu: {status}{note} · [zobacz w ISAP]({s['url']})")
+                st.text(s["text"])
+
+
+def stream_answer(question: str, top_k: int, history: list[str]):
+    """Yield events of the API stream."""
+    body = {"query": question, "top_k": top_k, "history": history}
+    with requests.post(f"{API_URL}/query/stream", json=body, stream=True, timeout=(5, 300)) as response:
+        if response.status_code == 422:
+            yield {"type": "error", "message": "Pytanie musi mieć od 3 do 1000 znaków."}
+            return
+        if not response.ok:
+            yield {"type": "error", "message": "API nie jest gotowe. Sprawdź stan w panelu bocznym."}
+            return
+        response.encoding = "utf-8"
+        for line in response.iter_lines(decode_unicode=True):
+            if line and line.startswith("data: "):
+                yield json.loads(line[6:])
+
+
+def answer(question: str, top_k: int) -> None:
+    history = [m["content"] for m in st.session_state.messages if m["role"] == "user"][-3:]
+    st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
-        st.markdown(prompt)
-    
-    # Stream AI response
+        st.markdown(escape(question))
+
     with st.chat_message("assistant"):
         placeholder = st.empty()
-        full_response = ""
-        sources = []
-        
+        placeholder.markdown("*Szukam przepisów...*")
+        text, result = "", None
         try:
-            payload = {"query": prompt, "top_k": top_k}
-            
-            with requests.post(STREAM_ENDPOINT, json=payload, stream=True, timeout=300) as response:
-                if response.status_code == 200:
-                    for line in response.iter_lines(decode_unicode=True):
-                        if line and line.startswith("data: "):
-                            try:
-                                data = json.loads(line[6:])  # Remove "data: " prefix
-                                
-                                if data.get("error"):
-                                    st.error(f"❌ {data['error']}")
-                                    break
-                                
-                                if data.get("token"):
-                                    full_response += data["token"]
-                                    placeholder.markdown(full_response + "▌")
-                                
-                                if data.get("done"):
-                                    sources = data.get("sources", [])
-                                    break
-                                    
-                            except json.JSONDecodeError:
-                                continue
-                    
-                    # Final display without cursor
-                    placeholder.markdown(full_response)
-                    
-                    # Display sources
-                    if sources:
-                        with st.expander("Zobacz źródła"):
-                            for source in sources:
-                                score_val = source.get('score', 0)
-                                prob = (1 - score_val) if score_val is not None else 0.0
-                                st.markdown(f"**{source['citation']}** (Relevance: {prob:.2f})")
-                                st.text(source['text'][:500] + "...")
-                                st.divider()
-                    
-                    # Save to history
-                    st.session_state.messages.append({
-                        "role": "assistant",
-                        "content": full_response,
-                        "sources": sources
-                    })
-                else:
-                    st.error(f"❌ Błąd API ({response.status_code})")
-                    
-        except Exception as e:
-            st.error(f"❌ Błąd: {str(e)}")
+            for event in stream_answer(question, top_k, history):
+                if event["type"] == "sources" and event["sources"]:
+                    placeholder.markdown(f"*Czytam {len(event['sources'])} przepisów...*")
+                elif event["type"] == "token":
+                    text += event["text"]
+                    placeholder.markdown(text + "▌")
+                elif event["type"] == "done":
+                    result = event
+                elif event["type"] == "error":
+                    placeholder.error(event["message"])
+                    return
+        except requests.RequestException:
+            placeholder.error("Utracono połączenie z API.")
+            return
+        if result is None:
+            placeholder.error("Odpowiedź została przerwana.")
+            return
+        placeholder.markdown(result["text"])
+        render_sources(result["sources"])
+    st.session_state.messages.append({"role": "assistant", "content": result["text"], "sources": result["sources"]})
+
+
+st.session_state.setdefault("messages", [])
+
+with st.sidebar:
+    st.header("RAG Lex")
+    health = get_health()
+    if health is None:
+        st.error("Brak połączenia z API")
+    elif health["status"] != "ok":
+        st.warning(f"API działa, ale nie jest gotowe: {health.get('detail') or health['status']}")
+    else:
+        index = health["index"]
+        years = ", ".join(map(str, index["years"]))
+        st.success("Gotowe do pracy")
+        st.markdown(f"**Zakres:** Dziennik Ustaw {years}")
+        st.markdown(f"**Akty prawne:** {index['acts']:,}".replace(",", " "))
+        st.markdown(f"**Model:** {health['llm']}")
+    top_k = st.slider("Liczba przepisów dla modelu", 1, 10, 5)
+    if st.button("Nowa rozmowa", width="stretch"):
+        st.session_state.messages = []
+        st.rerun()
+    st.caption("Narzędzie informacyjne, nie porada prawna. Przepisy mogły się zmienić, sprawdź ich status w ISAP.")
+
+st.title("⚖️ RAG Lex")
+st.markdown("Pytania o polskie prawo, odpowiedzi z podaną podstawą prawną.")
+
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"] if message["role"] == "assistant" else escape(message["content"]))
+        render_sources(message.get("sources", []))
+
+picked = None
+if not st.session_state.messages:
+    columns = st.columns(2)
+    for i, example in enumerate(EXAMPLES):
+        if columns[i % 2].button(example, width="stretch"):
+            picked = example
+
+question = st.chat_input("O co chcesz zapytać?") or picked
+if question:
+    answer(question, top_k)
+    if picked:
+        st.rerun()

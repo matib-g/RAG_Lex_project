@@ -1,131 +1,155 @@
-import json
-from typing import List, Tuple, Dict, Any
-from src.utils.config import PROMPT_MAX_CHARS, LLAMA_N_CTX
-from src.utils.logger import setup_logger
-from src.utils.cache import generate_cache_key, get_cache, set_cache
-from src.database.vector_store import VectorStore
-from src.models.embedding import EmbeddingModel
+"""Question -> retrieval -> grounded answer."""
+
+from __future__ import annotations
+
+import re
+import time
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+
 from src.models.llm import LlamaModel
+from src.rag.prompts import CONDENSE_PROMPT, NO_ANSWER, SYSTEM_PROMPT, USER_TEMPLATE
+from src.rag.retriever import Hit, HybridRetriever
+from src.utils.cache import AnswerCache
+from src.utils.config import MAX_GEN_TOKENS, TOP_K_RETRIEVAL
+from src.utils.logger import setup_logger
 
 logger = setup_logger("rag_pipeline")
 
+# Below this similarity of the best hit the question is not about anything in the index
+# (calibrated on the evaluation set, see README).
+MIN_SIMILARITY = 0.55
+_TEMPLATE_RESERVE = 64
+_CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
+
+
+@dataclass
+class Answer:
+    question: str
+    text: str = ""
+    sources: list[dict] = field(default_factory=list)
+    from_cache: bool = False
+    timings: dict[str, float] = field(default_factory=dict)
+
+
+def source_dict(hit: Hit) -> dict:
+    return {
+        "id": hit.rank,
+        "act_id": hit.act_id,
+        "citation": hit.citation,
+        "label": hit.label,
+        "act_title": hit.act_title,
+        "journal_ref": hit.journal_ref,
+        "amends": hit.amends,
+        "section": hit.section,
+        "status": hit.status,
+        "in_force": hit.in_force,
+        "url": hit.url,
+        "text": hit.text,
+        "similarity": round(hit.similarity, 4),
+        "cited": False,
+    }
+
+
+def mark_cited(text: str, sources: list[dict]) -> str:
+    """Flag the sources used in the answer and drop references to sources that do not exist."""
+    valid = {s["id"] for s in sources}
+    used: set[int] = set()
+
+    def replace(match: re.Match) -> str:
+        numbers = [n for n in (int(x) for x in match.group(1).split(",")) if n in valid]
+        used.update(numbers)
+        return f"[{', '.join(map(str, numbers))}]" if numbers else ""
+
+    text = _CITATION.sub(replace, text)
+    for source in sources:
+        source["cited"] = source["id"] in used
+    return re.sub(r" +([.,])", r"\1", text).strip()
+
+
 class RAGPipeline:
-    def __init__(self, vector_store: VectorStore, embedding_model: EmbeddingModel, llm_model: LlamaModel):
-        self.vector_store = vector_store
-        self.embedding_model = embedding_model
-        self.llm_model = llm_model
+    def __init__(self, retriever: HybridRetriever, llm: LlamaModel, cache: AnswerCache | None = None):
+        self.retriever = retriever
+        self.llm = llm
+        self.cache = cache
 
-    def retrieve(self, query: str, top_k: int = 5, char_limit: int = PROMPT_MAX_CHARS) -> Tuple[str, List[Dict]]:
-        """
-        Embeds query, searches vector store, and formats context.
-        """
-        logger.info(f"Retrieving context for query: {query}")
-        
-        query_emb = self.embedding_model.encode([query])
-        
-        results = self.vector_store.query(query_embeddings=query_emb, n_results=top_k)
-        
-        docs = results["documents"][0]
-        metadatas = results["metadatas"][0]
-        distances = results.get("distances", [[]])[0]
-
-        hits = []
-        for i, (doc, meta, dist) in enumerate(zip(docs, metadatas, distances)):
-            citation = meta.get("filename", "unknown")
-            if meta.get("year") and meta.get("pos"):
-                citation = f"{meta.get('publisher', '')}_{meta.get('year', '')}_poz.{meta.get('pos', '')}"
-            
-            chunk_id = meta.get("chunk_id", None)
-            full_citation = f"{citation}#{chunk_id}" if chunk_id is not None else citation
-            
-            hits.append({
-                "rank": i+1,
-                "score": float(dist) if dist is not None else None,
-                "text": doc,
-                "meta": meta,
-                "citation": full_citation
-            })
-
-        # Compose context
-        parts = []
-        total_chars = 0
-        for h in hits:
-            block = f"[Źródło: {h['citation']}]\n{h['text'].strip()}\n"
-            if total_chars + len(block) > char_limit:
+    def build_messages(self, question: str, hits: list[Hit]) -> tuple[list[dict], list[Hit]]:
+        """Fit as many sources as the context window allows; return the ones that were used."""
+        budget = self.llm.n_ctx - MAX_GEN_TOKENS - _TEMPLATE_RESERVE
+        budget -= self.llm.count_tokens(SYSTEM_PROMPT + USER_TEMPLATE + question)
+        blocks: list[str] = []
+        used: list[Hit] = []
+        for hit in hits:
+            about = f"{hit.act_title}, {hit.label}" + (f" ({hit.amends})" if hit.amends else "")
+            block = f"[{hit.rank}] {about}\n{hit.text}"
+            cost = self.llm.count_tokens(block) + 2
+            if cost > budget:
                 break
-            parts.append(block)
-            total_chars += len(block)
-        
-        context_text = "\n---\n".join(parts)
-        return context_text, hits
+            budget -= cost
+            blocks.append(block)
+            used.append(hit)
+        user = USER_TEMPLATE.format(context="\n\n".join(blocks), question=question)
+        return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}], used
 
-    def build_prompt(self, question: str, context: str) -> str:
-        """
-        Constructs the prompt for the LLM.
-        """
-        prompt = f"""
-        Jesteś ekspertem prawa polskiego. Odpowiedz na zadane pytanie **wyłącznie** na podstawie poniższych fragmentów ustaw (nie wymyślaj dodatkowych informacji).
-        Jeśli fragmenty są sprzeczne lub niewystarczające, zaznacz to i wskaż jakie dodatkowe źródła byłyby potrzebne.
-        Podaj odpowiedź po polsku. Na końcu krótkie odniesienie do użytych źródeł (np. "Źródła: DU_2020_poz.123#4).
+    def condense(self, question: str, history: list[str]) -> str:
+        """Turn a follow-up ("a ile dla mężczyzn?") into a question that can be searched for."""
+        if not history:
+            return question
+        prompt = CONDENSE_PROMPT.format(history="\n".join(f"- {q}" for q in history[-3:]), question=question)
+        rewritten = self.llm.generate([{"role": "user", "content": prompt}], max_tokens=80)
+        rewritten = rewritten.splitlines()[0].strip(' "„”') if rewritten else ""
+        return rewritten if 5 <= len(rewritten) <= 400 else question
 
-        Poniżej fragmenty aktów:
-        {context}
+    def stream(self, question: str, top_k: int = TOP_K_RETRIEVAL, history: list[str] | None = None) -> Iterator[dict]:
+        """Yield "sources", then "token" events, then "done" with the final answer."""
+        started = time.perf_counter()
+        question = question.strip()
+        search_question = self.condense(question, history or [])
 
-        Pytanie: {question}
+        key = ""
+        if self.cache:
+            key = self.cache.key(search_question.lower(), top_k, self.llm.name, self.retriever.store.stats())
+            if cached := self.cache.get(key):
+                yield {"type": "sources", "sources": cached["sources"], "search_question": search_question}
+                yield {"type": "done", **cached, "from_cache": True}
+                return
 
-        Odpowiedź:
-        """.strip()
-        
-        # Simple truncation to fit context window approximately (considering system prompt + generation)
-        # 1 token approx 4 chars, so LLAMA_N_CTX * 4 is rough char limit.
-        if len(prompt) > LLAMA_N_CTX * 3:
-            return prompt[:LLAMA_N_CTX * 3] + "..."
-        return prompt
-
-
-    def run(self, query: str, top_k: int = 5) -> Dict[str, Any]:
-        """
-        Runs the full RAG pipeline: Retrieve -> Generate.
-        Checks cache first to avoid redundant LLM calls.
-        """
-        # Check cache first
-        cache_key = generate_cache_key(query, top_k)
-        cached_result = get_cache(cache_key)
-        if cached_result:
-            logger.info("Returning cached response")
-            cached_result["from_cache"] = True
-            return cached_result
-        
-        context_text, hits = self.retrieve(query, top_k=top_k)
-        
-        if not context_text.strip():
-            logger.warning("No relevant fragments found in database.")
-            return {
-                "answer": "Nie znaleziono odpowiednich fragmentów w bazie wiedzy, aby odpowiedzieć na to pytanie.",
-                "hits": hits,
-                "context": context_text,
-                "from_cache": False
+        hits = self.retriever.search(search_question, top_k)
+        retrieval_s = time.perf_counter() - started
+        if not hits or max(h.similarity for h in hits) < MIN_SIMILARITY:
+            yield {"type": "sources", "sources": [], "search_question": search_question}
+            yield {
+                "type": "done",
+                "text": NO_ANSWER,
+                "sources": [],
+                "from_cache": False,
+                "timings": {"retrieval_s": round(retrieval_s, 3), "total_s": round(retrieval_s, 3)},
             }
+            return
 
-        prompt = self.build_prompt(query, context_text)
-        logger.debug(f"Prompt preview: {prompt[:200]}...")
+        messages, used = self.build_messages(search_question, hits)
+        sources = [source_dict(h) for h in used]
+        yield {"type": "sources", "sources": sources, "search_question": search_question}
 
-        answer, raw_response = self.llm_model.generate(prompt)
-        
+        text = ""
+        for token in self.llm.stream(messages):
+            text += token
+            yield {"type": "token", "text": token}
+        text = mark_cited(text, sources)
+        total_s = time.perf_counter() - started
         result = {
-            "answer": answer,
-            "hits": hits,
-            "prompt": prompt,
-            "raw_response": raw_response,
-            "from_cache": False
+            "text": text,
+            "sources": sources,
+            "timings": {"retrieval_s": round(retrieval_s, 3), "total_s": round(total_s, 3)},
         }
-        
-        # Store in cache (exclude raw_response to save space)
-        cache_data = {
-            "answer": answer,
-            "hits": hits,
-            "from_cache": True
-        }
-        set_cache(cache_key, cache_data)
-        
-        return result
+        logger.info("Answered in %.1fs (retrieval %.2fs)", total_s, retrieval_s)
+        if self.cache:
+            self.cache.set(key, result)
+        yield {"type": "done", **result, "from_cache": False}
+
+    def run(self, question: str, top_k: int = TOP_K_RETRIEVAL, history: list[str] | None = None) -> Answer:
+        final = {}
+        for event in self.stream(question, top_k, history):
+            if event["type"] == "done":
+                final = event
+        return Answer(question, final["text"], final["sources"], final["from_cache"], final["timings"])

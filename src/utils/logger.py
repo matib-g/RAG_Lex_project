@@ -1,6 +1,7 @@
 import logging
 import sys
 
+
 def setup_logger(name: str = "rag_lex", level: int = logging.INFO) -> logging.Logger:
     """
     Sets up a logger with stdout handler.
@@ -11,8 +12,7 @@ def setup_logger(name: str = "rag_lex", level: int = logging.INFO) -> logging.Lo
     if not logger.handlers:
         handler = logging.StreamHandler(sys.stdout)
         formatter = logging.Formatter(
-            '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-            datefmt='%Y-%m-%d %H:%M:%S'
+            "%(asctime)s - %(name)s - %(levelname)s - %(message)s", datefmt="%Y-%m-%d %H:%M:%S"
         )
         handler.setFormatter(formatter)
         logger.addHandler(handler)
