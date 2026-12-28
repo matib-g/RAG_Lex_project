@@ -9,8 +9,8 @@ import streamlit as st
 API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/") + "/api/v1"
 EXAMPLES = [
     "Ile dni urlopu wypoczynkowego przysługuje pracownikowi?",
-    "Ile mam dni na zwrot towaru kupionego przez internet?",
-    "Komu przysługiwało świadczenie postojowe w 2020 roku?",
+    "Po ilu godzinach policja musi zwolnić zatrzymanego?",
+    "Ile trwa urlop macierzyński?",
     "Jaka kara grozi za znęcanie się nad zwierzętami?",
 ]
 
@@ -45,9 +45,9 @@ def render_sources(sources: list[dict]) -> None:
         with st.expander(f"{title} ({len(group)})", expanded=False):
             for s in group:
                 st.markdown(f"**[{s['id']}] {escape(s['label'])}** · {escape(s['act_title'])}")
-                status = s["status"] or "brak danych"
-                note = f" ⚠️ {s['status_note']}" if s["status_note"] else ""
-                st.caption(f"{s['journal_ref']} · status aktu: {status}{note} · [zobacz w ISAP]({s['url']})")
+                status = s["status_note"] or f"status aktu: {s['status'] or 'brak danych'}"
+                warning = "" if s["in_force"] else "⚠️ "
+                st.caption(f"{s['journal_ref']} · {warning}{status} · [zobacz w ISAP]({s['url']})")
                 st.text(s["text"])
 
 
@@ -147,9 +147,8 @@ for message in st.session_state.messages:
 
 picked = None
 if not st.session_state.messages:
-    columns = st.columns(2)
-    for i, example in enumerate(EXAMPLES):
-        if columns[i % 2].button(example, width="stretch"):
+    for example in EXAMPLES:
+        if st.button(example, width="stretch"):
             picked = example
 
 question = st.chat_input("O co chcesz zapytać?") or picked

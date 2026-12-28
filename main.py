@@ -31,7 +31,8 @@ def cmd_search(args) -> None:
     from src.rag.factory import build_retriever
 
     for hit in build_retriever().search(args.question, args.top_k):
-        print(f"[{hit.rank}] {hit.citation}\n    podobieństwo {hit.similarity:.2f} | {hit.status}\n    {hit.url}")
+        print(f"[{hit.rank}] {hit.citation}")
+        print(f"    podobieństwo {hit.similarity:.2f} | {hit.status_note or hit.status}\n    {hit.url}")
         print("    " + hit.text[:300].replace("\n", "\n    ") + "\n")
 
 
@@ -52,7 +53,10 @@ def cmd_ask(args) -> None:
                 if event["sources"]:
                     print("\nŹródła:")
                 for s in event["sources"]:
-                    print(f" {'*' if s['cited'] else ' '}[{s['id']}] {s['citation']} | {s['status']}\n     {s['url']}")
+                    print(
+                        f" {'*' if s['cited'] else ' '}[{s['id']}] {s['citation']}\n"
+                        f"     {s['status_note'] or s['status']}\n     {s['url']}"
+                    )
 
     if args.question:
         answer(args.question, [])

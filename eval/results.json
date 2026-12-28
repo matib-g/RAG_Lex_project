@@ -1,0 +1,1227 @@
+{
+ "created": "2026-12-28T02:05:55",
+ "index": {
+  "acts": 2453,
+  "chunks": 163477,
+  "years": [
+   2020
+  ]
+ },
+ "retrieval": {
+  "dev": {
+   "questions": 21,
+   "hit@1": 0.81,
+   "hit@5": 1.0,
+   "mrr": 0.889,
+   "facts_in_context": 1.0
+  },
+  "test": {
+   "questions": 19,
+   "hit@1": 0.632,
+   "hit@5": 0.842,
+   "mrr": 0.699,
+   "facts_in_context": 0.842
+  },
+  "all": {
+   "questions": 40,
+   "hit@1": 0.725,
+   "hit@5": 0.925,
+   "mrr": 0.799,
+   "facts_in_context": 0.925
+  }
+ },
+ "retrieval_details": [
+  {
+   "id": "q01",
+   "split": "dev",
+   "question": "Ile dni urlopu wypoczynkowego przysługuje pracownikowi w ciągu roku?",
+   "rank": 3,
+   "facts_in_context": true,
+   "best_similarity": 0.805,
+   "top": [
+    "DU_2020_1320 Art. 167³",
+    "DU_2020_1320 Art. 167²",
+    "DU_2020_1320 Art. 154",
+    "DU_2020_384 Art. 151"
+   ]
+  },
+  {
+   "id": "q02",
+   "split": "test",
+   "question": "Jaki jest okres wypowiedzenia umowy o pracę na czas nieokreślony?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.871,
+   "top": [
+    "DU_2020_1320 Art. 36"
+   ]
+  },
+  {
+   "id": "q03",
+   "split": "dev",
+   "question": "Ile trwa urlop macierzyński po urodzeniu jednego dziecka?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.754,
+   "top": [
+    "DU_2020_1320 Art. 180",
+    "DU_2020_1320 Art. 180¹"
+   ]
+  },
+  {
+   "id": "q04",
+   "split": "test",
+   "question": "Czy rodzic dostaje wolne na opiekę nad zdrowym dzieckiem do 14 lat i ile to dni?",
+   "rank": 0,
+   "facts_in_context": false,
+   "best_similarity": 0.672,
+   "top": [
+    "DU_2020_1320 Art. 182³",
+    "DU_2020_1320 Art. 182¹c",
+    "DU_2020_111 Art. 10",
+    "DU_2020_870 Art. 33"
+   ]
+  },
+  {
+   "id": "q05",
+   "split": "dev",
+   "question": "Kiedy pracodawca może zwolnić pracownika dyscyplinarnie bez wypowiedzenia?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.76,
+   "top": [
+    "DU_2020_1320 Art. 52",
+    "DU_2020_1320 Art. 53",
+    "DU_2020_1320 Art. 55",
+    "DU_2020_1320 Art. 43"
+   ]
+  },
+  {
+   "id": "q06",
+   "split": "test",
+   "question": "Jaki dodatek należy się za pracę w nadgodzinach?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.843,
+   "top": [
+    "DU_2020_1320 Art. 151¹"
+   ]
+  },
+  {
+   "id": "q07",
+   "split": "dev",
+   "question": "Ile godzin dziennie i tygodniowo może maksymalnie wynosić czas pracy?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.737,
+   "top": [
+    "DU_2020_1320 Art. 129",
+    "DU_2020_1320 Art. 131"
+   ]
+  },
+  {
+   "id": "q08",
+   "split": "test",
+   "question": "Ile wynosi minimalne wynagrodzenie za pracę w 2021 roku?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.781,
+   "top": [
+    "DU_2020_1596 § 1",
+    "DU_2020_1596 § 2"
+   ]
+  },
+  {
+   "id": "q09",
+   "split": "dev",
+   "question": "Jaka jest minimalna stawka godzinowa w 2021 r.?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.789,
+   "top": [
+    "DU_2020_1596 § 2",
+    "DU_2020_1596 § 1"
+   ]
+  },
+  {
+   "id": "q10",
+   "split": "dev",
+   "question": "Ile mam dni na zwrot towaru kupionego przez internet?",
+   "rank": 2,
+   "facts_in_context": true,
+   "best_similarity": 0.71,
+   "top": [
+    "DU_2020_287 załącznik",
+    "DU_2020_287 Art. 34",
+    "DU_2020_935 Art. 7",
+    "DU_2020_794 Art. 48",
+    "DU_2020_287 Art. 32"
+   ]
+  },
+  {
+   "id": "q11",
+   "split": "test",
+   "question": "W jakich przypadkach konsument nie może odstąpić od umowy zawartej na odległość?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.791,
+   "top": [
+    "DU_2020_287 Art. 38",
+    "DU_2020_287 Art. 40"
+   ]
+  },
+  {
+   "id": "q12",
+   "split": "dev",
+   "question": "Jaka kara grozi za znęcanie się nad zwierzętami?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.788,
+   "top": [
+    "DU_2020_638 Art. 35",
+    "DU_2020_638 Art. 37"
+   ]
+  },
+  {
+   "id": "q13",
+   "split": "test",
+   "question": "Czy można trzymać psa na łańcuchu cały czas?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.658,
+   "top": [
+    "DU_2020_638 Art. 9"
+   ]
+  },
+  {
+   "id": "q14",
+   "split": "dev",
+   "question": "Jak długo ważny jest dowód osobisty?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.803,
+   "top": [
+    "DU_2020_332 Art. 7"
+   ]
+  },
+  {
+   "id": "q15",
+   "split": "test",
+   "question": "Zgubiłem dowód osobisty, co muszę zrobić?",
+   "rank": 0,
+   "facts_in_context": false,
+   "best_similarity": 0.592,
+   "top": [
+    "DU_2020_332 Art. 49",
+    "DU_2020_31 § 17"
+   ]
+  },
+  {
+   "id": "q16",
+   "split": "dev",
+   "question": "Jaka może być maksymalna kaucja przy wynajmie mieszkania?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.725,
+   "top": [
+    "DU_2020_611 Art. 6",
+    "DU_2020_611 Art. 19f",
+    "DU_2020_611 Art. 19k",
+    "DU_2020_611 Art. 19a"
+   ]
+  },
+  {
+   "id": "q17",
+   "split": "test",
+   "question": "Z jakim wyprzedzeniem właściciel musi wypowiedzieć wysokość czynszu?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.794,
+   "top": [
+    "DU_2020_611 Art. 8a",
+    "DU_2020_611 Art. 11",
+    "DU_2020_1740 Art. 685¹",
+    "DU_2020_611 Art. 19o",
+    "DU_2020_611 Art. 21c"
+   ]
+  },
+  {
+   "id": "q18",
+   "split": "dev",
+   "question": "W jakim terminie urząd musi udostępnić informację publiczną?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.819,
+   "top": [
+    "DU_2020_2176 Art. 13",
+    "DU_2020_283 Art. 14",
+    "DU_2020_2176 Art. 15",
+    "DU_2020_2176 Art. 14",
+    "DU_2020_2141 Art. 23"
+   ]
+  },
+  {
+   "id": "q19",
+   "split": "test",
+   "question": "Ile czasu ma urząd na załatwienie sprawy w postępowaniu administracyjnym?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.715,
+   "top": [
+    "DU_2020_256 Art. 35",
+    "DU_2020_1076 Art. 48",
+    "DU_2020_713 Art. 92a"
+   ]
+  },
+  {
+   "id": "q20",
+   "split": "dev",
+   "question": "Jaki jest termin na odwołanie się od decyzji administracyjnej?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.86,
+   "top": [
+    "DU_2020_256 Art. 129",
+    "DU_2020_256 Art. 133",
+    "DU_2020_256 Art. 111"
+   ]
+  },
+  {
+   "id": "q21",
+   "split": "test",
+   "question": "Jaki jest wiek emerytalny kobiet i mężczyzn?",
+   "rank": 4,
+   "facts_in_context": true,
+   "best_similarity": 0.674,
+   "top": [
+    "DU_2020_1725 Art. 2",
+    "DU_2020_53 Art. 31",
+    "DU_2020_53 Art. 29",
+    "DU_2020_53 Art. 24",
+    "DU_2020_53 Art. 27"
+   ]
+  },
+  {
+   "id": "q22",
+   "split": "dev",
+   "question": "Kto może otrzymać Kartę Dużej Rodziny?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.747,
+   "top": [
+    "DU_2020_1348 Art. 4",
+    "DU_2020_1348 Art. 5",
+    "DU_2020_1348 Art. 10"
+   ]
+  },
+  {
+   "id": "q23",
+   "split": "test",
+   "question": "Po ilu godzinach policja musi zwolnić zatrzymanego?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.702,
+   "top": [
+    "DU_2020_30 Art. 248"
+   ]
+  },
+  {
+   "id": "q24",
+   "split": "dev",
+   "question": "Czy oskarżony może odmówić składania wyjaśnień?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.787,
+   "top": [
+    "DU_2020_30 Art. 175",
+    "DU_2020_30 Art. 176",
+    "DU_2020_1620 załącznik",
+    "DU_2020_729 Art. 74",
+    "DU_2020_30 Art. 182"
+   ]
+  },
+  {
+   "id": "q25",
+   "split": "dev",
+   "question": "Na jakiej podstawie i na jaki czas pracodawca mógł polecić pracownikowi pracę zdalną w związku z COVID-19?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.721,
+   "top": [
+    "DU_2020_1842 Art. 3",
+    "DU_2020_374 Art. 3",
+    "DU_2020_1423 Art. 4"
+   ]
+  },
+  {
+   "id": "q26",
+   "split": "test",
+   "question": "Komu przysługiwało świadczenie postojowe w 2020 roku?",
+   "rank": 0,
+   "facts_in_context": false,
+   "best_similarity": 0.54,
+   "top": [
+    "DU_2020_568 Art. 15zr",
+    "DU_2020_1842 Art. 15zr"
+   ]
+  },
+  {
+   "id": "q27",
+   "split": "dev",
+   "question": "Ile wynosiło świadczenie postojowe?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.426,
+   "top": [
+    "DU_2020_1842 Art. 15zr",
+    "DU_2020_571 Art. 20",
+    "DU_2020_1299 załącznik",
+    "DU_2020_848 Art. 182",
+    "DU_2020_360 Art. 115a"
+   ]
+  },
+  {
+   "id": "q28",
+   "split": "test",
+   "question": "Kto mógł skorzystać ze zwolnienia z opłacania składek ZUS w 2020 roku?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.69,
+   "top": [
+    "DU_2020_568 Art. 31zo",
+    "DU_2020_1842 Art. 31zo",
+    "DU_2020_568 Art. 31zz"
+   ]
+  },
+  {
+   "id": "q29",
+   "split": "dev",
+   "question": "Jak długo rodzic mógł pobierać dodatkowy zasiłek opiekuńczy po zamknięciu szkoły z powodu COVID-19?",
+   "rank": 2,
+   "facts_in_context": true,
+   "best_similarity": 0.72,
+   "top": [
+    "DU_2020_568 Art. 1",
+    "DU_2020_374 Art. 4",
+    "DU_2020_790 § 1",
+    "DU_2020_875 Art. 46",
+    "DU_2020_1842 Art. 4"
+   ]
+  },
+  {
+   "id": "q30",
+   "split": "test",
+   "question": "Jakie były obowiązki zakrywania ust i nosa w sklepach i komunikacji publicznej podczas epidemii?",
+   "rank": 2,
+   "facts_in_context": true,
+   "best_similarity": 0.711,
+   "top": [
+    "DU_2020_792 § 18",
+    "DU_2020_1356 § 27",
+    "DU_2020_878 § 17",
+    "DU_2020_1066 § 19",
+    "DU_2020_2091 § 25"
+   ]
+  },
+  {
+   "id": "q31",
+   "split": "dev",
+   "question": "Czy pacjent ma prawo do wglądu w swoją dokumentację medyczną?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.829,
+   "top": [
+    "DU_2020_849 Art. 23",
+    "DU_2020_849 Art. 27",
+    "DU_2020_849 Art. 26",
+    "DU_2020_849 Art. 30",
+    "DU_2020_849 Art. 25"
+   ]
+  },
+  {
+   "id": "q32",
+   "split": "test",
+   "question": "Czy przy badaniu lekarskim może być ze mną bliska osoba?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.556,
+   "top": [
+    "DU_2020_849 Art. 21"
+   ]
+  },
+  {
+   "id": "q33",
+   "split": "dev",
+   "question": "Od ilu lat można dostać pozwolenie na broń?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.718,
+   "top": [
+    "DU_2020_955 Art. 15"
+   ]
+  },
+  {
+   "id": "q34",
+   "split": "test",
+   "question": "Od jakiego wieku można zrobić prawo jazdy kategorii B?",
+   "rank": 5,
+   "facts_in_context": true,
+   "best_similarity": 0.847,
+   "top": [
+    "DU_2020_1268 Art. 11",
+    "DU_2020_1268 Art. 31",
+    "DU_2020_1268 Art. 13",
+    "DU_2020_1268 Art. 6",
+    "DU_2020_1268 Art. 8"
+   ]
+  },
+  {
+   "id": "q35",
+   "split": "dev",
+   "question": "Jaki jest minimalny kapitał zakładowy spółki z o.o.?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.756,
+   "top": [
+    "DU_2020_1526 Art. 154",
+    "DU_2020_1526 Art. 308"
+   ]
+  },
+  {
+   "id": "q36",
+   "split": "test",
+   "question": "Jaki jest minimalny kapitał zakładowy spółki akcyjnej?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.735,
+   "top": [
+    "DU_2020_1526 Art. 308",
+    "DU_2020_1526 Art. 154"
+   ]
+  },
+  {
+   "id": "q37",
+   "split": "dev",
+   "question": "Jak długo trwa obowiązek szkolny i obowiązek nauki?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.622,
+   "top": [
+    "DU_2020_910 Art. 35",
+    "DU_2020_910 Art. 31"
+   ]
+  },
+  {
+   "id": "q38",
+   "split": "test",
+   "question": "Na jakie roboty budowlane nie trzeba pozwolenia na budowę?",
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.779,
+   "top": [
+    "DU_2020_1333 Art. 29",
+    "DU_2020_1333 Art. 29"
+   ]
+  },
+  {
+   "id": "q39",
+   "split": "dev",
+   "question": "Jaka jest podstawowa stawka VAT?",
+   "rank": 3,
+   "facts_in_context": true,
+   "best_similarity": 0.741,
+   "top": [
+    "DU_2020_106 Art. 29a",
+    "DU_2020_1293 Art. 9",
+    "DU_2020_106 Art. 41",
+    "DU_2020_106 Art. 146aa",
+    "DU_2020_106 Art. 146g"
+   ]
+  },
+  {
+   "id": "q40",
+   "split": "test",
+   "question": "Jakie są stawki podatku dochodowego od osób fizycznych według skali?",
+   "rank": 3,
+   "facts_in_context": true,
+   "best_similarity": 0.701,
+   "top": [
+    "DU_2020_1905 załącznik",
+    "DU_2020_1905 załącznik",
+    "DU_2020_1426 Art. 27",
+    "DU_2020_1426 Art. 30a",
+    "DU_2020_1406 Art. 19"
+   ]
+  }
+ ],
+ "answers": {
+  "dev": {
+   "facts_correct": 0.952,
+   "cites_expected_provision": 1.0,
+   "off_topic_refused": 1.0,
+   "unsupported_numbers": 0.0,
+   "median_seconds": 8.9
+  },
+  "test": {
+   "facts_correct": 0.895,
+   "cites_expected_provision": 0.737,
+   "off_topic_refused": 1.0,
+   "unsupported_numbers": 0.0,
+   "median_seconds": 8.9
+  },
+  "all": {
+   "facts_correct": 0.925,
+   "cites_expected_provision": 0.875,
+   "off_topic_refused": 1.0,
+   "unsupported_numbers": 0.0,
+   "median_seconds": 8.9
+  }
+ },
+ "answer_details": [
+  {
+   "id": "q01",
+   "split": "dev",
+   "question": "Ile dni urlopu wypoczynkowego przysługuje pracownikowi w ciągu roku?",
+   "answer": "Pracownikowi zatrudnionemu na pełen etat przysługuje 20 dni urlopu wypoczynkowego, jeżeli jest zatrudniony krócej niż 10 lat [3]. Wymiar urlopu może zostać podwyższony do 26 dni, jeżeli pracownik jest zatrudniony co najmniej 10 lat [3]. Łączny wymiar urlopu wykorzystanego przez pracownika na zasadach i w trybie określonych w art. 167² nie może przekroczyć w roku kalendarzowym 4 dni, niezależnie od liczby pracodawców, z którymi pracownik pozostaje w danym roku w kolejnych stosunkach pracy [1]. Funkcjonariuszowi Służby Ochrony Państwa przysługuje prawo do corocznego płatnego urlopu wypoczynkowego w wymiarze 26 dni roboczych, a po osiągnięciu odpowiedniego stażu służby wymiar ten może zostać zwiększony [4].",
+   "cited": [
+    "Art. 167³, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)",
+    "Art. 154, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)",
+    "Art. 151, Ustawa z dnia 8 grudnia 2017 r. o Służbie Ochrony Państwa (Dz.U. 2020 poz. 384)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 12.37,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q02",
+   "split": "test",
+   "question": "Jaki jest okres wypowiedzenia umowy o pracę na czas nieokreślony?",
+   "answer": "Okres wypowiedzenia umowy o pracę na czas nieokreślony jest uzależniony od okresu zatrudnienia u danego pracodawcy i wynosi: 2 tygodnie, jeżeli pracownik był zatrudniony krócej niż 6 miesięcy, 1 miesiąc, jeżeli pracownik był zatrudniony co najmniej 6 miesięcy oraz 3 miesiące, jeżeli pracownik był zatrudniony co najmniej 3 lata [1]. Do okresu zatrudnienia wlicza się pracownikowi okres zatrudnienia u poprzedniego pracodawcy w określonych przypadkach [1].",
+   "cited": [
+    "Art. 36, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 6.59,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q03",
+   "split": "dev",
+   "question": "Ile trwa urlop macierzyński po urodzeniu jednego dziecka?",
+   "answer": "Urlop macierzyński po urodzeniu jednego dziecka trwa 20 tygodni [1]. Przed przewidywaną datą porodu pracownica może wykorzystać nie więcej niż 6 tygodni urlopu macierzyńskiego [1]. Po porodzie przysługuje urlop macierzyński niewykorzystany przed porodem aż do wyczerpania wymiaru, o którym mowa w § 1 [1].",
+   "cited": [
+    "Art. 180, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 7.06,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q04",
+   "split": "test",
+   "question": "Czy rodzic dostaje wolne na opiekę nad zdrowym dzieckiem do 14 lat i ile to dni?",
+   "answer": "Rodzic dostaje wolne na opiekę nad zdrowym dzieckiem do 14 lat [4]. Wolne to 60 dni w roku kalendarzowym [4].",
+   "cited": [
+    "Art. 33, Ustawa z dnia 25 czerwca 1999 r. o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa (Dz.U. 2020 poz. 870)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 8.9,
+   "facts_ok": false,
+   "cites_expected": false
+  },
+  {
+   "id": "q05",
+   "split": "dev",
+   "question": "Kiedy pracodawca może zwolnić pracownika dyscyplinarnie bez wypowiedzenia?",
+   "answer": "Pracodawca może zwolnić pracownika dyscyplinarnie bez wypowiedzenia z winy pracownika w razie: \nciężkiego naruszenia przez pracownika podstawowych obowiązków pracowniczych [1], \npopełnienia przez pracownika w czasie trwania umowy o pracę przestępstwa, które uniemożliwia dalsze zatrudnianie go na zajmowanym stanowisku, jeżeli przestępstwo jest oczywiste lub zostało stwierdzone prawomocnym wyrokiem [1], \nzawinionej przez pracownika utraty uprawnień koniecznych do wykonywania pracy na zajmowanym stanowisku [1]. \nRozwiązanie umowy o pracę bez wypowiedzenia z winy pracownika nie może nastąpić po upływie 1 miesiąca od uzyskania przez pracodawcę wiadomości o okoliczności uzasadniającej rozwiązanie umowy [1].",
+   "cited": [
+    "Art. 52, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 12.6,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q06",
+   "split": "test",
+   "question": "Jaki dodatek należy się za pracę w nadgodzinach?",
+   "answer": "Za pracę w godzinach nadliczbowych przysługuje dodatek w wysokości 100% wynagrodzenia, jeśli praca ta przypada w nocy, w niedzielę lub święto niebędące dla pracownika dniem pracy, zgodnie z obowiązującym go rozkładem czasu pracy, lub w dniu wolnym od pracy udzielonym pracownikowi w zamian za pracę w niedzielę lub w święto, zgodnie z obowiązującym go rozkładem czasu pracy [1]. Dodatek w wysokości 50% wynagrodzenia przysługuje za pracę w godzinach nadliczbowych przypadających w każdym innym dniu niż określony w [1].",
+   "cited": [
+    "Art. 151¹, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 7.19,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q07",
+   "split": "dev",
+   "question": "Ile godzin dziennie i tygodniowo może maksymalnie wynosić czas pracy?",
+   "answer": "Czas pracy pracownika nie może przekraczać 8 godzin na dobę i przeciętnie 40 godzin w przeciętnie pięciodniowym tygodniu pracy w przyjętym okresie rozliczeniowym nieprzekraczającym 4 miesięcy [1]. Tygodniowy czas pracy łącznie z godzinami nadliczbowymi nie może przekraczać przeciętnie 48 godzin w przyjętym okresie rozliczeniowym [1]. Ograniczenie to nie dotyczy pracowników zarządzających w imieniu pracodawcy zakładem pracy [1].",
+   "cited": [
+    "Art. 129, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 7.44,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q08",
+   "split": "test",
+   "question": "Ile wynosi minimalne wynagrodzenie za pracę w 2021 roku?",
+   "answer": "Minimalne wynagrodzenie za pracę w 2021 roku wynosi 2800 zł [1].",
+   "cited": [
+    "§ 1, Rozporządzenie Rady Ministrów z dnia 15 września 2020 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2021 r. (Dz.U. 2020 poz. 1596)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 1.95,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q09",
+   "split": "dev",
+   "question": "Jaka jest minimalna stawka godzinowa w 2021 r.?",
+   "answer": "Minimalna stawka godzinowa w 2021 r. wynosi 18,30 zł [1].",
+   "cited": [
+    "§ 2, Rozporządzenie Rady Ministrów z dnia 15 września 2020 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2021 r. (Dz.U. 2020 poz. 1596)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 1.81,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q10",
+   "split": "dev",
+   "question": "Ile mam dni na zwrot towaru kupionego przez internet?",
+   "answer": "Konsument ma 14 dni na zwrot towaru od dnia, w którym odstąpił od umowy [2]. Do zachowania terminu wystarczy odesłanie towaru przed jego upływem [2]. Konsument ponosi tylko bezpośrednie koszty zwrotu towaru [2]. Zwrot płatności powinien nastąpić niezwłocznie, nie później niż 14 dni od dnia otrzymania oświadczenia konsumenta o odstąpieniu od umowy [5].",
+   "cited": [
+    "Art. 34, Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2020 poz. 287)",
+    "Art. 32, Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2020 poz. 287)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 13.18,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q11",
+   "split": "test",
+   "question": "W jakich przypadkach konsument nie może odstąpić od umowy zawartej na odległość?",
+   "answer": "Konsument nie może odstąpić od umowy zawartej na odległość w przypadkach umów: o świadczenie usług, jeżeli przedsiębiorca wykonał w pełni usługę za wyraźną zgodą konsumenta, który został poinformowany przed rozpoczęciem świadczenia, że po spełnieniu świadczenia przez przedsiębiorcę utraci prawo odstąpienia od umowy [1]; w której cena lub wynagrodzenie zależy od wahań na rynku finansowym, nad którymi przedsiębiorca nie sprawuje kontroli, i które mogą wystąpić przed upływem terminu do odstąpienia od umowy [1]; w której przedmiotem świadczenia są napoje alkoholowe, których cena została uzgodniona przy zawarciu umowy sprzedaży, a których dostarczenie może nastąpić dopiero po upływie 30 dni i których wartość zależy od wahań na rynku, nad którym przedsiębiorca nie ma kontroli [1]; w której konsument wyraźnie żądał, aby przedsiębiorca do niego przyjechał w celu dokonania pilnej naprawy lub konserwacji; jeżeli przedsiębiorca świadczy dodatkowo inne usługi niż te, których wykonania konsument żądał, lub dostarcza rzeczy inne niż części zamienne niezbędne do wykonania naprawy lub konserwacji [1]; w której przedmiotem świadczenia są nagrania dźwiękowe lub wizualne albo programy komputerowe dostarczane w zapieczętowanym opakowaniu, jeżeli opakowanie zostało otwarte po dostarczeniu [1]; o dostarczanie dzienników, periodyków lub czasopism, z wyjątkiem umowy o prenumeratę [1]; zawartej w drodze aukcji publicznej [1]; o świadczenie usług w zak",
+   "cited": [
+    "Art. 38, Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2020 poz. 287)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 19.14,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q12",
+   "split": "dev",
+   "question": "Jaka kara grozi za znęcanie się nad zwierzętami?",
+   "answer": "Znęcanie się nad zwierzętami jest przestępstwem, za które grozi kara pozbawienia wolności do lat 3 [1]. Jeśli sprawca działa ze szczególnym okrucieństwem, kara ta wynosi od 3 miesięcy do lat 5 [1]. Ponadto sąd może orzec przepadek zwierzęcia, jeżeli sprawca jest jego właścicielem [1]. Dodatkowo sąd może orzec tytułem środka karnego zakaz posiadania wszelkich zwierząt albo określonej kategorii zwierząt w razie skazania za przestępstwo określone w [1] lub [2].",
+   "cited": [
+    "Art. 35, Ustawa z dnia 21 sierpnia 1997 r. o ochronie zwierząt (Dz.U. 2020 poz. 638)",
+    "Art. 37, Ustawa z dnia 21 sierpnia 1997 r. o ochronie zwierząt (Dz.U. 2020 poz. 638)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 8.9,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q13",
+   "split": "test",
+   "question": "Czy można trzymać psa na łańcuchu cały czas?",
+   "answer": "Zgodnie z przepisami, zabrania się trzymania zwierząt domowych na uwięzi w sposób stały dłużej niż 12 godzin w ciągu doby lub powodujący u nich uszkodzenie ciała lub cierpienie oraz niezapewniający możliwości niezbędnego ruchu [1]. Długość uwięzi nie może być krótsza niż 3 m [1]. Oznacza to, że trzymanie psa na łańcuchu cały czas jest zabronione.",
+   "cited": [
+    "Art. 9, Ustawa z dnia 21 sierpnia 1997 r. o ochronie zwierząt (Dz.U. 2020 poz. 638)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 4.56,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q14",
+   "split": "dev",
+   "question": "Jak długo ważny jest dowód osobisty?",
+   "answer": "Dowód osobisty wydany osobie, która nie ukończyła 5 roku życia, jest ważny przez okres 5 lat [1]. Dowód osobisty wydany osobie, która ukończyła 5 rok życia, jest ważny przez okres 10 lat [1].",
+   "cited": [
+    "Art. 7, Ustawa z dnia 6 sierpnia 2010 r. o dowodach osobistych (Dz.U. 2020 poz. 332)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 2.79,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q15",
+   "split": "test",
+   "question": "Zgubiłem dowód osobisty, co muszę zrobić?",
+   "answer": "W przypadku utraty dowodu osobistego należy niezwłocznie przekazać go organowi dowolnej gminy, Policji, innemu organowi administracji publicznej lub konsulowi Rzeczypospolitej Polskiej [1]. Można również zawiadomić te organy o utracie dowodu osobistego za pośrednictwem posiadacza dokumentu [1]. Zgłoszenie utraty dowodu osobistego można również dokonać za pomocą usługi elektronicznej udostępnionej przez ministra właściwego do spraw informatyzacji [2].",
+   "cited": [
+    "Art. 49, Ustawa z dnia 6 sierpnia 2010 r. o dowodach osobistych (Dz.U. 2020 poz. 332)",
+    "§ 17, Rozporządzenie Ministra Spraw Wewnętrznych i Administracji z dnia 7 stycznia 2020 r. w sprawie wzoru dowodu osobistego, jego wydawania i odbioru oraz utraty, uszkodzenia, unieważnienia i zwrotu (Dz.U. 2020 poz. 31)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 6.6,
+   "facts_ok": true,
+   "cites_expected": false
+  },
+  {
+   "id": "q16",
+   "split": "dev",
+   "question": "Jaka może być maksymalna kaucja przy wynajmie mieszkania?",
+   "answer": "Maksymalna kaucja przy wynajmie mieszkania może wynieść:\n\n1. Dwunastokrotność miesięcznego czynszu za dany lokal [1].\n2. Sześciokrotność miesięcznego czynszu za dany lokal [2], [3], [4].",
+   "cited": [
+    "Art. 6, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
+    "Art. 19f, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
+    "Art. 19k, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
+    "Art. 19a, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 11.63,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q17",
+   "split": "test",
+   "question": "Z jakim wyprzedzeniem właściciel musi wypowiedzieć wysokość czynszu?",
+   "answer": "Zgodnie z [1], właściciel może podwyższyć czynsz albo inne opłaty za używanie lokalu, wypowiadając jego dotychczasową wysokość, najpóźniej na koniec miesiąca kalendarzowego, z zachowaniem terminów wypowiedzenia. Termin wypowiedzenia wysokości czynszu albo innych opłat za używanie lokalu wynosi 3 miesiące, chyba że strony w umowie ustalą termin dłuższy [1]. Ponadto, zgodnie z [3], wynajmujący lokal może podwyższyć czynsz, wypowiadając dotychczasową wysokość czynszu najpóźniej na miesiąc naprzód, na koniec miesiąca kalendarzowego.",
+   "cited": [
+    "Art. 8a, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
+    "Art. 685¹, Ustawa z dnia 23 kwietnia 1964 r. Kodeks cywilny (Dz.U. 2020 poz. 1740)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 13.12,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q18",
+   "split": "dev",
+   "question": "W jakim terminie urząd musi udostępnić informację publiczną?",
+   "answer": "1. Udostępnianie informacji publicznej na wniosek następuje bez zbędnej zwłoki, nie później jednak niż w terminie 14 dni od dnia złożenia wniosku [1]. \n2. Jeżeli informacja publiczna nie może być udostępniona w terminie określonym w ust. 1, podmiot obowiązany do jej udostępnienia powiadamia w tym terminie o powodach opóźnienia oraz o terminie, w jakim udostępni informację, nie dłuższym jednak niż 2 miesiące od dnia złożenia wniosku [1]. \n3. Władze publiczne udostępniają informację o środowisku i jego ochronie bez zbędnej zwłoki, nie później niż w ciągu miesiąca od dnia otrzymania wniosku [2]. \n4. Termin, o którym mowa w ust. 1, może zostać przedłużony do 2 miesięcy ze względu na stopień skomplikowania sprawy [2].",
+   "cited": [
+    "Art. 13, Ustawa z dnia 6 września 2001 r. o dostępie do informacji publicznej (Dz.U. 2020 poz. 2176)",
+    "Art. 14, Ustawa z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko (Dz.U. 2020 poz. 283)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 12.86,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q19",
+   "split": "test",
+   "question": "Ile czasu ma urząd na załatwienie sprawy w postępowaniu administracyjnym?",
+   "answer": "W postępowaniu administracyjnym organy administracji publicznej obowiązane są załatwiać sprawy bez zbędnej zwłoki [1]. Sprawy wymagające postępowania wyjaśniającego powinny być załatwione nie później niż w ciągu miesiąca, a sprawy szczególnie skomplikowane - nie później niż w ciągu dwóch miesięcy od dnia wszczęcia postępowania [1]. W przypadku spraw uproszczonych, załatwienie sprawy powinno nastąpić niezwłocznie, nie później niż w terminie miesiąca od dnia wszczęcia postępowania [1]. Przepisy szczególne mogą określać inne terminy niż określone w [1] [1].",
+   "cited": [
+    "Art. 35, Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego (Dz.U. 2020 poz. 256)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 10.26,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q20",
+   "split": "dev",
+   "question": "Jaki jest termin na odwołanie się od decyzji administracyjnej?",
+   "answer": "Termin na odwołanie się od decyzji administracyjnej wynosi czternaście dni od dnia doręczenia lub ogłoszenia decyzji [1]. W przypadku, gdy przepisy szczególne nie regulują tego terminu, nadal obowiązuje czternastodniowy termin [1], [3].",
+   "cited": [
+    "Art. 129, Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego (Dz.U. 2020 poz. 256)",
+    "Art. 111, Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego (Dz.U. 2020 poz. 256)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 4.38,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q21",
+   "split": "test",
+   "question": "Jaki jest wiek emerytalny kobiet i mężczyzn?",
+   "answer": "Wiek emerytalny kobiet i mężczyzn wynosi co najmniej 60 lat dla kobiet i co najmniej 65 lat dla mężczyzn [1], [2], [3], [4], [5].",
+   "cited": [
+    "Art. 2, Ustawa z dnia 30 kwietnia 2004 r. o świadczeniach przedemerytalnych (Dz.U. 2020 poz. 1725)",
+    "Art. 31, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)",
+    "Art. 29, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)",
+    "Art. 24, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)",
+    "Art. 27, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 9.05,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q22",
+   "split": "dev",
+   "question": "Kto może otrzymać Kartę Dużej Rodziny?",
+   "answer": "Członkowie rodziny wielodzietnej, przez którą rozumie się rodzinę, w której rodzic (rodzice) lub małżonek rodzica mają lub mieli na utrzymaniu łącznie co najmniej troje dzieci bez względu na ich wiek [1]. Członkami rodziny wielodzietnej są: rodzic (rodzice) - przez którego rozumie się także rodzica (rodziców) zastępczych lub osobę (osoby) prowadzącą rodzinny dom dziecka; małżonek rodzica; dziecko - przez które rozumie się także dziecko, nad którym rodzic sprawuje rodzinną pieczę zastępczą, oraz osobę przebywającą w dotychczasowej rodzinie zastępczej albo w rodzinnym domu dziecka [1]. Prawo do posiadania Karty przysługuje członkowi rodziny wielodzietnej, który jest: osobą posiadającą obywatelstwo polskie, mającą miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej; cudzoziemcem mającym miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej na podstawie zezwolenia na pobyt stały, zezwolenia na pobyt rezydenta długoterminowego Unii Europejskiej, zezwolenia na pobyt czasowy udzielony w związku z okolicznością, o której mowa w art. 159 ust. 1 i art. 186 ust. 1 pkt 3 ustawy z dnia 12 grudnia 2013 r. o cudzoziemcach, lub w związku z uzyskaniem w Rzeczypospolitej Polskiej statusu uchodźcy lub ochrony uzupełniającej, jeżeli zamieszkuje z członkami rodziny na terytorium Rzeczypospolitej Polskiej; mającym miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej obywatelem",
+   "cited": [
+    "Art. 4, Ustawa z dnia 5 grudnia 2014 r. o Karcie Dużej Rodziny (Dz.U. 2020 poz. 1348)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 21.84,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q23",
+   "split": "test",
+   "question": "Po ilu godzinach policja musi zwolnić zatrzymanego?",
+   "answer": "Po 48 godzinach od chwili zatrzymania przez uprawniony organ należy zwolnić zatrzymanego, jeżeli w tym czasie nie zostanie on przekazany do dyspozycji sądu wraz z wnioskiem o zastosowanie tymczasowego aresztowania [1]. Ponadto, zatrzymanego należy zwolnić po 24 godzinach od przekazania go do dyspozycji sądu, jeżeli w tym czasie nie doręczono mu postanowienia o zastosowaniu wobec niego tymczasowego aresztowania [1]. Powtórne zatrzymanie osoby podejrzanej na podstawie tych samych faktów i dowodów jest niedopuszczalne [1].",
+   "cited": [
+    "Art. 248, Ustawa z dnia 6 czerwca 1997 r. Kodeks postępowania karnego (Dz.U. 2020 poz. 30)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 5.99,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q24",
+   "split": "dev",
+   "question": "Czy oskarżony może odmówić składania wyjaśnień?",
+   "answer": "Oskarżony ma prawo składać wyjaśnienia [1]. Może jednak bez podania powodów odmówić odpowiedzi na poszczególne pytania lub odmówić składania wyjaśnień [1].",
+   "cited": [
+    "Art. 175, Ustawa z dnia 6 czerwca 1997 r. Kodeks postępowania karnego (Dz.U. 2020 poz. 30)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 7.33,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q25",
+   "split": "dev",
+   "question": "Na jakiej podstawie i na jaki czas pracodawca mógł polecić pracownikowi pracę zdalną w związku z COVID-19?",
+   "answer": "Pracodawca mógł polecić pracownikowi wykonywanie pracy zdalnej w związku z COVID-19 w okresie obowiązywania stanu zagrożenia epidemicznego albo stanu epidemii, ogłoszonego z powodu COVID-19, oraz w okresie 3 miesięcy po ich odwołaniu [1]. Przepis ten został utrzymany w mocy przez kolejne zmiany legislacyjne [2] i [3].",
+   "cited": [
+    "Art. 3, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 1842)",
+    "Art. 3, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 374)",
+    "Art. 4, Ustawa z dnia 24 lipca 2020 r. o zmianie ustawy o delegowaniu pracowników w ramach świadczenia usług oraz niektórych innych ustaw (Dz.U. 2020 poz. 1423)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 8.58,
+   "facts_ok": false,
+   "cites_expected": true
+  },
+  {
+   "id": "q26",
+   "split": "test",
+   "question": "Komu przysługiwało świadczenie postojowe w 2020 roku?",
+   "answer": "Świadczenie postojowe przysługiwało osobom wykonującym umowy cywilnoprawne w rozumieniu przepisów o podatku dochodowym od osób fizycznych [1] oraz osobom prowadzącym pozarolniczą działalność gospodarczą [1], [2]. Wysokość świadczenia postojowego uzależniona była od wysokości sumy przychodów z umów cywilnoprawnych lub prowadzonej działalności gospodarczej.",
+   "cited": [
+    "Art. 15zr, Ustawa z dnia 31 marca 2020 r. o zmianie ustawy o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych oraz niektórych innych ustaw (Dz.U. 2020 poz. 568)",
+    "Art. 15zr, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 1842)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 6.94,
+   "facts_ok": true,
+   "cites_expected": false
+  },
+  {
+   "id": "q27",
+   "split": "dev",
+   "question": "Ile wynosiło świadczenie postojowe?",
+   "answer": "Świadczenie postojowe wynosiło 80% kwoty minimalnego wynagrodzenia za pracę, nie więcej niż trzykrotnie [1]. W przypadku umów cywilnoprawnych świadczenie postojowe przysługiwało w wysokości sumy wynagrodzeń z tytułu wykonywania tych umów [1]. Osobom prowadzącym pozarolniczą działalność gospodarczą świadczenie postojowe przysługiwało w wysokości 50% kwoty minimalnego wynagrodzenia za pracę, nie więcej niż trzykrotnie [1].",
+   "cited": [
+    "Art. 15zr, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 1842)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 9.76,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q28",
+   "split": "test",
+   "question": "Kto mógł skorzystać ze zwolnienia z opłacania składek ZUS w 2020 roku?",
+   "answer": "Osoby objęte ubezpieczeniem emerytalno-rentowym w rozumieniu ustawy z dnia 20 grudnia 1990 r. o ubezpieczeniu społecznym rolników mogły skorzystać ze zwolnienia z opłacania składek na to ubezpieczenie za drugi kwartał 2020 r. [3]. Zwolnienie to było finansowane przez budżet państwa za pośrednictwem Kasy Rolniczego Ubezpieczenia Społecznego [3].",
+   "cited": [
+    "Art. 31zz, Ustawa z dnia 31 marca 2020 r. o zmianie ustawy o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych oraz niektórych innych ustaw (Dz.U. 2020 poz. 568)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 11.53,
+   "facts_ok": false,
+   "cites_expected": false
+  },
+  {
+   "id": "q29",
+   "split": "dev",
+   "question": "Jak długo rodzic mógł pobierać dodatkowy zasiłek opiekuńczy po zamknięciu szkoły z powodu COVID-19?",
+   "answer": "Rodzic mógł pobierać dodatkowy zasiłek opiekuńczy przez okres nie dłuższy niż 14 dni [1], [2], [4]. W przypadku zamknięcia szkoły z powodu COVID-19, Rada Ministrów mogła określić dłuższy okres pobierania dodatkowego zasiłku opiekuńczego [1]. Zgodnie z rozporządzeniem Rady Ministrów z dnia 30 kwietnia 2020 r., dodatkowy zasiłek opiekuńczy przysługiwał przez okres nie dłuższy niż do dnia 24 maja 2020 r. [3].",
+   "cited": [
+    "Art. 1, Ustawa z dnia 31 marca 2020 r. o zmianie ustawy o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych oraz niektórych innych ustaw (Dz.U. 2020 poz. 568)",
+    "Art. 4, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 374)",
+    "§ 1, Rozporządzenie Rady Ministrów z dnia 30 kwietnia 2020 r. w sprawie określenia dłuższego okresu pobierania dodatkowego zasiłku opiekuńczego w celu przeciwdziałania COVID-19 (Dz.U. 2020 poz. 790)",
+    "Art. 46, Ustawa z dnia 14 maja 2020 r. o zmianie niektórych ustaw w zakresie działań osłonowych w związku z rozprzestrzenianiem się wirusa SARS-CoV-2 (Dz.U. 2020 poz. 875)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 12.67,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q30",
+   "split": "test",
+   "question": "Jakie były obowiązki zakrywania ust i nosa w sklepach i komunikacji publicznej podczas epidemii?",
+   "answer": "Zgodnie z [1], [2] i [3], obowiązek zakrywania ust i nosa w miejscach ogólnodostępnych, w tym na terenie nieruchomości wspólnych oraz w środkach publicznego transportu zbiorowego i pojazdach samochodowych, którymi poruszają się osoby niezamieszkujące lub niegospodarujące wspólnie, został wprowadzony do odwołania. Wyjątki od tego obowiązku obejmują m.in. pojazdy samochodowe, w których przebywają lub poruszają się jedna osoba albo jedna osoba z co najmniej jednym dzieckiem, osoby zamieszkujące lub gospodarujące wspólnie, dzieci do ukończenia 4. roku życia, osoby, które nie mogą zakrywać ust lub nosa z powodu stanu zdrowia, całościowych zaburzeń rozwoju, zaburzeń psychicznych, niepełnosprawności intelektualnej w stopniu umiarkowanym, znacznym albo głębokim, lub osoby mającej trudności w samodzielnym zakryciu lub odkryciu ust lub nosa.",
+   "cited": [
+    "§ 18, Rozporządzenie Rady Ministrów z dnia 2 maja 2020 r. w sprawie ustanowienia określonych ograniczeń, nakazów i zakazów w związku z wystąpieniem stanu epidemii (Dz.U. 2020 poz. 792)",
+    "§ 27, Rozporządzenie Rady Ministrów z dnia 7 sierpnia 2020 r. w sprawie ustanowienia określonych ograniczeń, nakazów i zakazów w związku z wystąpieniem stanu epidemii (Dz.U. 2020 poz. 1356)",
+    "§ 17, Rozporządzenie Rady Ministrów z dnia 16 maja 2020 r. w sprawie ustanowienia określonych ograniczeń, nakazów i zakazów w związku z wystąpieniem stanu epidemii (Dz.U. 2020 poz. 878)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 17.32,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q31",
+   "split": "dev",
+   "question": "Czy pacjent ma prawo do wglądu w swoją dokumentację medyczną?",
+   "answer": "Pacjent ma prawo do dostępu do dokumentacji medycznej dotyczącej jego stanu zdrowia oraz udzielonych mu świadczeń zdrowotnych [1]. Dokumentacja medyczna jest udostępniana pacjentowi lub jego przedstawicielowi ustawowemu, bądź osobie upoważnionej przez pacjenta [2]. Po śmierci pacjenta dokumentacja medyczna jest udostępniana osobie upoważnionej przez pacjenta za życia lub osobie, która w chwili zgonu pacjenta była jego przedstawicielem ustawowym. Dokumentacja medyczna jest udostępniana także osobie bliskiej [2].",
+   "cited": [
+    "Art. 23, Ustawa z dnia 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta (Dz.U. 2020 poz. 849)",
+    "Art. 27, Ustawa z dnia 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta (Dz.U. 2020 poz. 849)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 12.85,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q32",
+   "split": "test",
+   "question": "Czy przy badaniu lekarskim może być ze mną bliska osoba?",
+   "answer": "Tak, przy badaniu lekarskim może być obecna osoba bliska pacjenta [1]. Jednak osoba wykonująca zawód medyczny może odmówić obecności osoby bliskiej, jeśli istnieje prawdopodobieństwo wystąpienia zagrożenia epidemicznego lub ze względu na bezpieczeństwo zdrowotne pacjenta [1].",
+   "cited": [
+    "Art. 21, Ustawa z dnia 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta (Dz.U. 2020 poz. 849)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 3.61,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q33",
+   "split": "dev",
+   "question": "Od ilu lat można dostać pozwolenie na broń?",
+   "answer": "Odpowiedź na pytanie znajduje się w Art. 15 ust. 1 pkt 1 [1]. Zgodnie z nim, pozwolenia na broń nie wydaje się osobom niemającym ukończonych 21 lat, jednakże ust. 2 [1] przewiduje wyjątek dla osób mających ukończone 18 lat, które występują z wnioskiem o wydanie pozwolenia na broń służącą do celów sportowych lub łowieckich.",
+   "cited": [
+    "Art. 15, Ustawa z dnia 21 maja 1999 r. o broni i amunicji (Dz.U. 2020 poz. 955)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 6.38,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q34",
+   "split": "test",
+   "question": "Od jakiego wieku można zrobić prawo jazdy kategorii B?",
+   "answer": "Minimalny wiek wymagany do uzyskania prawa jazdy kategorii B wynosi 18 lat [1]. Osoba, która nie ukończyła 18 lat, może uzyskać prawo jazdy kategorii B za pisemną zgodą rodzica lub opiekuna [1].",
+   "cited": [
+    "Art. 11, Ustawa z dnia 5 stycznia 2011 r. o kierujących pojazdami (Dz.U. 2020 poz. 1268)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 9.55,
+   "facts_ok": true,
+   "cites_expected": false
+  },
+  {
+   "id": "q35",
+   "split": "dev",
+   "question": "Jaki jest minimalny kapitał zakładowy spółki z o.o.?",
+   "answer": "Minimalny kapitał zakładowy spółki z ograniczoną odpowiedzialnością wynosi 5000 złotych [1]. Wartość nominalna udziału nie może być niższa niż 50 złotych [1]. Udziały nie mogą być obejmowane poniżej ich wartości nominalnej [1].",
+   "cited": [
+    "Art. 154, Ustawa z dnia 15 września 2000 r. Kodeks spółek handlowych (Dz.U. 2020 poz. 1526)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 3.29,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q36",
+   "split": "test",
+   "question": "Jaki jest minimalny kapitał zakładowy spółki akcyjnej?",
+   "answer": "Minimalny kapitał zakładowy spółki akcyjnej wynosi co najmniej 100 000 złotych, a wartość nominalna akcji nie może być niższa niż 1 grosz [1].",
+   "cited": [
+    "Art. 308, Ustawa z dnia 15 września 2000 r. Kodeks spółek handlowych (Dz.U. 2020 poz. 1526)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 2.56,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q37",
+   "split": "dev",
+   "question": "Jak długo trwa obowiązek szkolny i obowiązek nauki?",
+   "answer": "Obowiązek szkolny trwa do ukończenia 18. roku życia [1]. Obowiązek szkolny rozpoczyna się z początkiem roku szkolnego w roku kalendarzowym, w którym dziecko kończy 7 lat, oraz trwa do ukończenia szkoły podstawowej, nie dłużej jednak niż do ukończenia 18. roku życia [1].",
+   "cited": [
+    "Art. 35, Ustawa z dnia 14 grudnia 2016 r. Prawo oświatowe (Dz.U. 2020 poz. 910)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 6.1,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q38",
+   "split": "test",
+   "question": "Na jakie roboty budowlane nie trzeba pozwolenia na budowę?",
+   "answer": "Na podstawie dostępnych przepisów [1] i [2] można stwierdzić, że pozwolenia na budowę nie wymagają określone rodzaje robót budowlanych, takie jak: \n- obiekty gospodarcze związane z produkcją rolną i uzupełniające zabudowę zagrodową w ramach istniejącej działki siedliskowej [1], \n- remont obiektów budowlanych, \n- przebudowa obiektów, o których mowa w ust. 1 [1], \n- przebudowa przegród zewnętrznych oraz elementów konstrukcyjnych budynków mieszkalnych jednorodzinnych, o ile nie prowadzi ona do zwiększenia dotychczasowego obszaru oddziaływania tych budynków [1], \n- remont lub przebudowa urządzeń budowlanych [1], \n- przebudowa obiektów, o których mowa w ust. 1 pkt 2, 3, 9, 11-13 oraz 30 [2], \n- docieplenie budynków o wysokości powyżej 12 m i nie wyższych niż 25 m [1], \n- docieplenie budynków o wysokości nieprzekraczającej 12 m [2]. \nWarto zauważyć, że niektóre z tych robót budowlanych wymagają zgłoszenia, o którym mowa w art. 30 [1] i [2].",
+   "cited": [
+    "Art. 29, Ustawa z dnia 7 lipca 1994 r. Prawo budowlane (Dz.U. 2020 poz. 1333)",
+    "Art. 29, Ustawa z dnia 7 lipca 1994 r. Prawo budowlane (Dz.U. 2020 poz. 1333)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 15.54,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q39",
+   "split": "dev",
+   "question": "Jaka jest podstawowa stawka VAT?",
+   "answer": "Podstawowa stawka VAT wynosi 23% [3].",
+   "cited": [
+    "Art. 41, Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług (Dz.U. 2020 poz. 106)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 9.5,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q40",
+   "split": "test",
+   "question": "Jakie są stawki podatku dochodowego od osób fizycznych według skali?",
+   "answer": "Stawki podatku dochodowego od osób fizycznych według skali wynoszą: 17% dla dochodów nieprzekraczających kwoty 85 528 zł oraz 32% nadwyżki ponad tę kwotę [3]. Kwota zmniejszająca podatek wynosi 525 zł 12 gr rocznie, przy czym jej wysokość może ulec zmianie w zależności od wysokości dochodów [3].",
+   "cited": [
+    "Art. 27, Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych (Dz.U. 2020 poz. 1426)"
+   ],
+   "unsupported_numbers": [],
+   "refused": false,
+   "seconds": 10.98,
+   "facts_ok": true,
+   "cites_expected": true
+  },
+  {
+   "id": "q41",
+   "split": "dev",
+   "question": "Jak zrobić dobrą szarlotkę?",
+   "answer": "Nie znalazłem odpowiedzi w dostępnych przepisach.",
+   "cited": [],
+   "unsupported_numbers": [],
+   "refused": true,
+   "seconds": 0.49
+  },
+  {
+   "id": "q42",
+   "split": "test",
+   "question": "Kto wygrał mistrzostwa świata w piłce nożnej w 2018 roku?",
+   "answer": "Nie znalazłem odpowiedzi w dostępnych przepisach.",
+   "cited": [],
+   "unsupported_numbers": [],
+   "refused": true,
+   "seconds": 0.27
+  },
+  {
+   "id": "q43",
+   "split": "dev",
+   "question": "Jaka będzie jutro pogoda w Krakowie?",
+   "answer": "Nie znalazłem odpowiedzi w dostępnych przepisach.",
+   "cited": [],
+   "unsupported_numbers": [],
+   "refused": true,
+   "seconds": 0.35
+  },
+  {
+   "id": "q44",
+   "split": "test",
+   "question": "Napisz mi wiersz o wiośnie.",
+   "answer": "Nie znalazłem odpowiedzi w dostępnych przepisach.",
+   "cited": [],
+   "unsupported_numbers": [],
+   "refused": true,
+   "seconds": 0.32
+  },
+  {
+   "id": "q45",
+   "split": "dev",
+   "question": "Jaki laptop kupić do programowania?",
+   "answer": "Nie znalazłem odpowiedzi w dostępnych przepisach.",
+   "cited": [],
+   "unsupported_numbers": [],
+   "refused": true,
+   "seconds": 0.26
+  },
+  {
+   "id": "q46",
+   "split": "test",
+   "question": "Ile kalorii ma banan?",
+   "answer": "Nie znalazłem odpowiedzi w dostępnych przepisach.",
+   "cited": [],
+   "unsupported_numbers": [],
+   "refused": true,
+   "seconds": 0.28
+  }
+ ]
+}

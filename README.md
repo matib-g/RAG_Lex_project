@@ -6,7 +6,7 @@ Asystent, który odpowiada na pytania o polskie prawo i przy każdej odpowiedzi 
 
 > **In English:** a fully local RAG system for Polish law. It parses 2,453 acts from the official Sejm API into articles, retrieves them with hybrid search (embeddings, BM25 on Polish lemmas and a cross-encoder reranker) and answers with the Polish PLLuM 8B model, citing the exact article. Quality is measured on a hand-made set of legal questions.
 
-![Odpowiedź z podstawą prawną](docs/answer.png)
+![Odpowiedź z podstawą prawną](docs/answer.jpg)
 
 ## Co potrafi
 
@@ -45,7 +45,32 @@ flowchart LR
 | Generowanie | szablon rozmowy z pliku modelu, ponumerowane źródła | Numery nieistniejących źródeł są usuwane z odpowiedzi |
 | Pytania spoza zakresu | próg wyniku rerankera | Model dostaje tylko pytania, na które przepisy mogą odpowiedzieć |
 
-@@RESULTS@@
+Gdy znaleziony artykuł jest czasowo zmieniony innym przepisem tej samej ustawy, oba trafiają do modelu razem. Dzięki temu na pytanie o podstawową stawkę VAT pada 23% (art. 146aa), a nie 22% z art. 41.
+
+## Wyniki
+
+Zestaw kontrolny to 46 ręcznie przygotowanych pytań: 40 z podaną podstawą prawną i 6 spoza zakresu. „Wersja pierwotna" to wcześniejszy kod tego projektu (stałe fragmenty tekstu, samo wyszukiwanie wektorowe) sprawdzony na tych samych pytaniach.
+
+| Wyszukiwanie | Wersja pierwotna | Obecna |
+|---|---|---|
+| Właściwy akt lub przepis w pierwszej piątce | 80% (akt) | 92,5% (konkretny artykuł) |
+| Fakty potrzebne do odpowiedzi w znalezionym tekście | 60% | 92,5% |
+
+| Odpowiedzi PLLuM 8B | Wynik |
+|---|---|
+| Odpowiedź zawiera wymagane fakty (liczby, terminy, warunki) | 92,5% (37 z 40) |
+| Odpowiedź powołuje się na oczekiwany przepis | 87,5% |
+| Odmowa przy pytaniach spoza zakresu | 6 z 6 |
+| Odpowiedzi z liczbą, której nie ma w źródłach | 0 |
+| Mediana czasu odpowiedzi (Mac M4 Pro) | 9 s |
+
+Jak czytać te liczby:
+
+- Zestaw jest mały, jedno pytanie to 2,5 punktu procentowego.
+- Parametry wyszukiwania dobrano na 21 pytaniach (`dev`). Na pozostałych 19 (`test`) właściwy przepis jest w piątce w 84% przypadków, a wymagane fakty w 89,5% odpowiedzi. Odpowiedzi na pytania testowe były przeglądane podczas poprawiania promptu, więc nie jest to w pełni niezależny pomiar.
+- Fakty sprawdzają wyrażenia regularne. Nie wykryją zbędnego lub nieprecyzyjnego zdania obok poprawnej liczby.
+
+Pełny raport z odpowiedziami jest w [eval/results.json](eval/results.json).
 
 ## Uruchomienie
 
@@ -154,5 +179,6 @@ ruff check .
 
 - Baza obejmuje Dziennik Ustaw z 2020 roku. Teksty jednolite z tego roku nie zawierają późniejszych zmian, dlatego interfejs pokazuje status aktu i link do ISAP.
 - Poza zakresem są akty dostępne tylko w PDF (10 w roku 2020).
+- Najsłabiej wypadają pytania o ustawy covidowe, wielokrotnie zmieniane w ciągu 2020 roku, oraz pytania zadane językiem dalekim od języka ustaw.
 - Model ma 8 miliardów parametrów i czasem pomija część warunków lub błędnie interpretuje przepis. Treść przepisu jest zawsze pokazana pod odpowiedzią.
 - To narzędzie informacyjne, nie porada prawna.
