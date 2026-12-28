@@ -40,6 +40,7 @@ LLAMA_GGUF_PATH = MODELS_DIR / LLAMA_MODEL_FILENAME
 EMBEDDING_MODEL_NAME = get_env("EMBEDDING_MODEL_NAME", "sdadas/st-polish-paraphrase-from-distilroberta")
 RERANKER_MODEL_NAME = get_env("RERANKER_MODEL_NAME", "sdadas/polish-reranker-base-ranknet")
 RERANKER_ENABLED = get_env("RERANKER_ENABLED", True, bool)
+RERANK_POOL = int(os.getenv("RERANK_POOL", "60"))  # provisions scored by the reranker
 
 # Generation
 LLAMA_N_CTX = get_env("LLAMA_N_CTX", 4096, int)

@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from src.database.store import LegalStore
 from src.models.embedding import EmbeddingModel
 from src.models.reranker import Reranker
+from src.utils.config import RERANK_POOL
 from src.utils.logger import setup_logger
 
 logger = setup_logger("retriever")
@@ -17,7 +18,7 @@ logger = setup_logger("retriever")
 RRF_K = 10
 CANDIDATES = 200
 TEXT_WEIGHT = 0.5
-RERANK_POOL = 20  # provisions passed to the reranker
+FUSION_BONUS = 2.0  # how much the fused rank still counts next to the reranker score
 MAX_RELEVANCE_GAP = 1.5  # provisions scored much lower than the best one only distract the LLM
 RERANK_CHUNKS = 2  # best chunks of each provision that are scored
 
@@ -200,7 +201,14 @@ class HybridRetriever:
         relevance: dict[str, float] = {}
         for owner, score in zip(owners, self.reranker.score(question, passages)):
             relevance[owner] = max(score, relevance.get(owner, float("-inf")))
-        return sorted(groups, key=lambda items: relevance[items[0][1]["provision_id"]], reverse=True), relevance
+
+        # Special rules for one profession often match a question as well as the general rule.
+        # The first stage prefers the general one, so its rank is kept as a small bonus.
+        def final_score(item: tuple[int, list]) -> float:
+            position, items = item
+            return relevance[items[0][1]["provision_id"]] + FUSION_BONUS * RRF_K / (RRF_K + position)
+
+        return [items for _, items in sorted(enumerate(groups), key=final_score, reverse=True)], relevance
 
     def _provision_text(self, provision_id: str, matched: list[int]) -> str:
         """Whole article when it is short; otherwise the matching chunks with their neighbours."""

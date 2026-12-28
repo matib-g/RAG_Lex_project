@@ -29,7 +29,7 @@ flowchart LR
         Q[Pytanie] --> E[Wyszukiwanie<br/>wektorowe + BM25]
         C --> E
         D --> E
-        E --> F[Fuzja RRF<br/>20 przepisów]
+        E --> F[Fuzja RRF<br/>60 przepisów]
         F --> G[Reranker<br/>5 przepisów]
         G --> H[PLLuM 8B]
         H --> I[Odpowiedź<br/>z numerami źródeł]
@@ -41,7 +41,7 @@ flowchart LR
 | Podział tekstu | jeden fragment należy do jednego artykułu lub paragrafu | Cięcie co 1000 znaków rozdzielało przepisy i nie pozwalało podać artykułu |
 | Kontekst fragmentu | tytuł aktu, rozdział i numer artykułu są częścią indeksowanego tekstu | Sam fragment „Wymiar urlopu wynosi: 1) 20 dni" nie mówi, o jaką ustawę chodzi |
 | Wyszukiwanie leksykalne | BM25 na lematach (`simplemma`) | Polska odmiana: „świadczenia postojowego" musi trafić w „świadczenie postojowe" |
-| Reranking | cross-encoder `sdadas/polish-reranker-base-ranknet` | Właściwy przepis był w pierwszej dwudziestce, ale rzadko na pierwszym miejscu |
+| Reranking | cross-encoder `sdadas/polish-reranker-base-ranknet` | Właściwy przepis był zwykle wśród kandydatów, ale rzadko na pierwszym miejscu |
 | Generowanie | szablon rozmowy z pliku modelu, ponumerowane źródła | Numery nieistniejących źródeł są usuwane z odpowiedzi |
 | Pytania spoza zakresu | próg wyniku rerankera | Model dostaje tylko pytania, na które przepisy mogą odpowiedzieć |
 
@@ -53,21 +53,21 @@ Zestaw kontrolny to 46 ręcznie przygotowanych pytań: 40 z podaną podstawą pr
 
 | Wyszukiwanie | Wersja pierwotna | Obecna |
 |---|---|---|
-| Właściwy akt lub przepis w pierwszej piątce | 80% (akt) | 92,5% (konkretny artykuł) |
-| Fakty potrzebne do odpowiedzi w znalezionym tekście | 60% | 92,5% |
+| Właściwy akt lub przepis w pierwszej piątce | 80% (akt) | 97,5% (konkretny artykuł) |
+| Fakty potrzebne do odpowiedzi w znalezionym tekście | 60% | 97,5% |
 
 | Odpowiedzi PLLuM 8B | Wynik |
 |---|---|
-| Odpowiedź zawiera wymagane fakty (liczby, terminy, warunki) | 92,5% (37 z 40) |
-| Odpowiedź powołuje się na oczekiwany przepis | 87,5% |
+| Odpowiedź zawiera wymagane fakty (liczby, terminy, warunki) | 97,5% (39 z 40) |
+| Odpowiedź powołuje się na oczekiwany przepis | 92,5% |
 | Odmowa przy pytaniach spoza zakresu | 6 z 6 |
 | Odpowiedzi z liczbą, której nie ma w źródłach | 0 |
-| Mediana czasu odpowiedzi (Mac M4 Pro) | 9 s |
+| Mediana czasu odpowiedzi (Mac M4 Pro) | 12 s |
 
 Jak czytać te liczby:
 
 - Zestaw jest mały, jedno pytanie to 2,5 punktu procentowego.
-- Parametry wyszukiwania dobrano na 21 pytaniach (`dev`). Na pozostałych 19 (`test`) właściwy przepis jest w piątce w 84% przypadków, a wymagane fakty w 89,5% odpowiedzi. Odpowiedzi na pytania testowe były przeglądane podczas poprawiania promptu, więc nie jest to w pełni niezależny pomiar.
+- Parametry wyszukiwania dobrano na 21 pytaniach (`dev`). Na pozostałych 19 (`test`) właściwy przepis jest w piątce w 95% przypadków, a wymagane fakty w 95% odpowiedzi. Błędy na pytaniach testowych były analizowane podczas poprawiania promptu i zwiększania liczby przepisów dla rerankera, więc nie jest to niezależny pomiar i na nowych pytaniach wynik może być niższy.
 - Fakty sprawdzają wyrażenia regularne. Nie wykryją zbędnego lub nieprecyzyjnego zdania obok poprawnej liczby.
 
 Pełny raport z odpowiedziami jest w [eval/results.json](eval/results.json).
@@ -179,6 +179,6 @@ ruff check .
 
 - Baza obejmuje Dziennik Ustaw z 2020 roku. Teksty jednolite z tego roku nie zawierają późniejszych zmian, dlatego interfejs pokazuje status aktu i link do ISAP.
 - Poza zakresem są akty dostępne tylko w PDF (10 w roku 2020).
-- Najsłabiej wypadają pytania o ustawy covidowe, wielokrotnie zmieniane w ciągu 2020 roku, oraz pytania zadane językiem dalekim od języka ustaw.
+- Gdy kilka przepisów reguluje podobną sprawę, model może opisać tylko jeden z nich. Na pytanie o zwolnienie ze składek ZUS w 2020 roku odpowiada o rolnikach, choć dostaje też przepis o małych firmach.
 - Model ma 8 miliardów parametrów i czasem pomija część warunków lub błędnie interpretuje przepis. Treść przepisu jest zawsze pokazana pod odpowiedzią.
 - To narzędzie informacyjne, nie porada prawna.

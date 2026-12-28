@@ -1,5 +1,5 @@
 {
- "created": "2026-12-28T02:05:55",
+ "created": "2026-12-28T02:32:25",
  "index": {
   "acts": 2453,
   "chunks": 163477,
@@ -10,24 +10,24 @@
  "retrieval": {
   "dev": {
    "questions": 21,
-   "hit@1": 0.81,
+   "hit@1": 0.762,
    "hit@5": 1.0,
-   "mrr": 0.889,
+   "mrr": 0.861,
    "facts_in_context": 1.0
   },
   "test": {
    "questions": 19,
-   "hit@1": 0.632,
-   "hit@5": 0.842,
-   "mrr": 0.699,
-   "facts_in_context": 0.842
+   "hit@1": 0.737,
+   "hit@5": 0.947,
+   "mrr": 0.818,
+   "facts_in_context": 0.947
   },
   "all": {
    "questions": 40,
-   "hit@1": 0.725,
-   "hit@5": 0.925,
-   "mrr": 0.799,
-   "facts_in_context": 0.925
+   "hit@1": 0.75,
+   "hit@5": 0.975,
+   "mrr": 0.84,
+   "facts_in_context": 0.975
   }
  },
  "retrieval_details": [
@@ -35,14 +35,15 @@
    "id": "q01",
    "split": "dev",
    "question": "Ile dni urlopu wypoczynkowego przysługuje pracownikowi w ciągu roku?",
-   "rank": 3,
+   "rank": 2,
    "facts_in_context": true,
    "best_similarity": 0.805,
    "top": [
     "DU_2020_1320 Art. 167³",
-    "DU_2020_1320 Art. 167²",
     "DU_2020_1320 Art. 154",
-    "DU_2020_384 Art. 151"
+    "DU_2020_1320 Art. 167²",
+    "DU_2020_384 Art. 151",
+    "DU_2020_1610 Art. 86"
    ]
   },
   {
@@ -72,14 +73,11 @@
    "id": "q04",
    "split": "test",
    "question": "Czy rodzic dostaje wolne na opiekę nad zdrowym dzieckiem do 14 lat i ile to dni?",
-   "rank": 0,
-   "facts_in_context": false,
-   "best_similarity": 0.672,
+   "rank": 1,
+   "facts_in_context": true,
+   "best_similarity": 0.596,
    "top": [
-    "DU_2020_1320 Art. 182³",
-    "DU_2020_1320 Art. 182¹c",
-    "DU_2020_111 Art. 10",
-    "DU_2020_870 Art. 33"
+    "DU_2020_1320 Art. 188"
    ]
   },
   {
@@ -147,15 +145,15 @@
    "id": "q10",
    "split": "dev",
    "question": "Ile mam dni na zwrot towaru kupionego przez internet?",
-   "rank": 2,
+   "rank": 4,
    "facts_in_context": true,
-   "best_similarity": 0.71,
+   "best_similarity": 0.718,
    "top": [
     "DU_2020_287 załącznik",
-    "DU_2020_287 Art. 34",
     "DU_2020_935 Art. 7",
-    "DU_2020_794 Art. 48",
-    "DU_2020_287 Art. 32"
+    "DU_2020_287 Art. 40",
+    "DU_2020_287 Art. 34",
+    "DU_2020_794 Art. 48"
    ]
   },
   {
@@ -179,7 +177,8 @@
    "best_similarity": 0.788,
    "top": [
     "DU_2020_638 Art. 35",
-    "DU_2020_638 Art. 37"
+    "DU_2020_638 Art. 37",
+    "DU_2020_1444 Art. 244"
    ]
   },
   {
@@ -225,8 +224,8 @@
    "best_similarity": 0.725,
    "top": [
     "DU_2020_611 Art. 6",
-    "DU_2020_611 Art. 19f",
     "DU_2020_611 Art. 19k",
+    "DU_2020_611 Art. 19f",
     "DU_2020_611 Art. 19a"
    ]
   },
@@ -240,9 +239,9 @@
    "top": [
     "DU_2020_611 Art. 8a",
     "DU_2020_611 Art. 11",
-    "DU_2020_1740 Art. 685¹",
+    "DU_2020_611 Art. 21c",
     "DU_2020_611 Art. 19o",
-    "DU_2020_611 Art. 21c"
+    "DU_2020_1740 Art. 685¹"
    ]
   },
   {
@@ -257,7 +256,7 @@
     "DU_2020_283 Art. 14",
     "DU_2020_2176 Art. 15",
     "DU_2020_2176 Art. 14",
-    "DU_2020_2141 Art. 23"
+    "DU_2020_2176 Art. 25"
    ]
   },
   {
@@ -269,8 +268,10 @@
    "best_similarity": 0.715,
    "top": [
     "DU_2020_256 Art. 35",
+    "DU_2020_713 Art. 92a",
     "DU_2020_1076 Art. 48",
-    "DU_2020_713 Art. 92a"
+    "DU_2020_256 Art. 237",
+    "DU_2020_256 Art. 37"
    ]
   },
   {
@@ -283,21 +284,22 @@
    "top": [
     "DU_2020_256 Art. 129",
     "DU_2020_256 Art. 133",
-    "DU_2020_256 Art. 111"
+    "DU_2020_256 Art. 111",
+    "DU_2020_256 Art. 141"
    ]
   },
   {
    "id": "q21",
    "split": "test",
    "question": "Jaki jest wiek emerytalny kobiet i mężczyzn?",
-   "rank": 4,
+   "rank": 5,
    "facts_in_context": true,
-   "best_similarity": 0.674,
+   "best_similarity": 0.726,
    "top": [
     "DU_2020_1725 Art. 2",
     "DU_2020_53 Art. 31",
     "DU_2020_53 Art. 29",
-    "DU_2020_53 Art. 24",
+    "DU_2020_53 Art. 50a",
     "DU_2020_53 Art. 27"
    ]
   },
@@ -311,7 +313,9 @@
    "top": [
     "DU_2020_1348 Art. 4",
     "DU_2020_1348 Art. 5",
-    "DU_2020_1348 Art. 10"
+    "DU_2020_1348 Art. 10",
+    "DU_2020_1348 Art. 11",
+    "DU_2020_1348 Art. 9"
    ]
   },
   {
@@ -336,8 +340,8 @@
     "DU_2020_30 Art. 175",
     "DU_2020_30 Art. 176",
     "DU_2020_1620 załącznik",
-    "DU_2020_729 Art. 74",
-    "DU_2020_30 Art. 182"
+    "DU_2020_30 Art. 182",
+    "DU_2020_729 Art. 74"
    ]
   },
   {
@@ -350,18 +354,23 @@
    "top": [
     "DU_2020_1842 Art. 3",
     "DU_2020_374 Art. 3",
-    "DU_2020_1423 Art. 4"
+    "DU_2020_1423 Art. 4",
+    "DU_2020_2091 § 22",
+    "DU_2020_2316 § 23"
    ]
   },
   {
    "id": "q26",
    "split": "test",
    "question": "Komu przysługiwało świadczenie postojowe w 2020 roku?",
-   "rank": 0,
-   "facts_in_context": false,
+   "rank": 1,
+   "facts_in_context": true,
    "best_similarity": 0.54,
    "top": [
+    "DU_2020_568 Art. 15zq",
     "DU_2020_568 Art. 15zr",
+    "DU_2020_1842 Art. 15zq",
+    "DU_2020_695 Art. 73",
     "DU_2020_1842 Art. 15zr"
    ]
   },
@@ -369,15 +378,15 @@
    "id": "q27",
    "split": "dev",
    "question": "Ile wynosiło świadczenie postojowe?",
-   "rank": 1,
+   "rank": 3,
    "facts_in_context": true,
-   "best_similarity": 0.426,
+   "best_similarity": 0.433,
    "top": [
-    "DU_2020_1842 Art. 15zr",
     "DU_2020_571 Art. 20",
     "DU_2020_1299 załącznik",
-    "DU_2020_848 Art. 182",
-    "DU_2020_360 Art. 115a"
+    "DU_2020_568 Art. 15zr",
+    "DU_2020_1660 § 8",
+    "DU_2020_848 Art. 182"
    ]
   },
   {
@@ -390,7 +399,9 @@
    "top": [
     "DU_2020_568 Art. 31zo",
     "DU_2020_1842 Art. 31zo",
-    "DU_2020_568 Art. 31zz"
+    "DU_2020_568 Art. 31zz",
+    "DU_2020_875 Art. 46",
+    "DU_2020_1842 Art. 31zs"
    ]
   },
   {
@@ -399,13 +410,13 @@
    "question": "Jak długo rodzic mógł pobierać dodatkowy zasiłek opiekuńczy po zamknięciu szkoły z powodu COVID-19?",
    "rank": 2,
    "facts_in_context": true,
-   "best_similarity": 0.72,
+   "best_similarity": 0.722,
    "top": [
     "DU_2020_568 Art. 1",
     "DU_2020_374 Art. 4",
-    "DU_2020_790 § 1",
-    "DU_2020_875 Art. 46",
-    "DU_2020_1842 Art. 4"
+    "DU_2020_855 § 1",
+    "DU_2020_695 Art. 73",
+    "DU_2020_875 Art. 46"
    ]
   },
   {
@@ -419,8 +430,8 @@
     "DU_2020_792 § 18",
     "DU_2020_1356 § 27",
     "DU_2020_878 § 17",
-    "DU_2020_1066 § 19",
-    "DU_2020_2091 § 25"
+    "DU_2020_1758 § 30",
+    "DU_2020_1066 § 19"
    ]
   },
   {
@@ -431,8 +442,8 @@
    "facts_in_context": true,
    "best_similarity": 0.829,
    "top": [
-    "DU_2020_849 Art. 23",
     "DU_2020_849 Art. 27",
+    "DU_2020_849 Art. 23",
     "DU_2020_849 Art. 26",
     "DU_2020_849 Art. 30",
     "DU_2020_849 Art. 25"
@@ -464,15 +475,15 @@
    "id": "q34",
    "split": "test",
    "question": "Od jakiego wieku można zrobić prawo jazdy kategorii B?",
-   "rank": 5,
+   "rank": 3,
    "facts_in_context": true,
    "best_similarity": 0.847,
    "top": [
     "DU_2020_1268 Art. 11",
     "DU_2020_1268 Art. 31",
+    "DU_2020_1268 Art. 8",
     "DU_2020_1268 Art. 13",
-    "DU_2020_1268 Art. 6",
-    "DU_2020_1268 Art. 8"
+    "DU_2020_1268 Art. 6"
    ]
   },
   {
@@ -527,14 +538,14 @@
    "id": "q39",
    "split": "dev",
    "question": "Jaka jest podstawowa stawka VAT?",
-   "rank": 3,
+   "rank": 2,
    "facts_in_context": true,
    "best_similarity": 0.741,
    "top": [
     "DU_2020_106 Art. 29a",
-    "DU_2020_1293 Art. 9",
     "DU_2020_106 Art. 41",
     "DU_2020_106 Art. 146aa",
+    "DU_2020_1293 Art. 9",
     "DU_2020_106 Art. 146g"
    ]
   },
@@ -542,39 +553,39 @@
    "id": "q40",
    "split": "test",
    "question": "Jakie są stawki podatku dochodowego od osób fizycznych według skali?",
-   "rank": 3,
+   "rank": 2,
    "facts_in_context": true,
-   "best_similarity": 0.701,
+   "best_similarity": 0.726,
    "top": [
     "DU_2020_1905 załącznik",
-    "DU_2020_1905 załącznik",
     "DU_2020_1426 Art. 27",
-    "DU_2020_1426 Art. 30a",
-    "DU_2020_1406 Art. 19"
+    "DU_2020_1905 załącznik",
+    "DU_2020_1426 Art. 30c",
+    "DU_2020_1426 Art. 26e"
    ]
   }
  ],
  "answers": {
   "dev": {
-   "facts_correct": 0.952,
-   "cites_expected_provision": 1.0,
+   "facts_correct": 1.0,
+   "cites_expected_provision": 0.952,
    "off_topic_refused": 1.0,
    "unsupported_numbers": 0.0,
-   "median_seconds": 8.9
+   "median_seconds": 14.5
   },
   "test": {
-   "facts_correct": 0.895,
-   "cites_expected_provision": 0.737,
+   "facts_correct": 0.947,
+   "cites_expected_provision": 0.895,
    "off_topic_refused": 1.0,
    "unsupported_numbers": 0.0,
-   "median_seconds": 8.9
+   "median_seconds": 12.1
   },
   "all": {
-   "facts_correct": 0.925,
-   "cites_expected_provision": 0.875,
+   "facts_correct": 0.975,
+   "cites_expected_provision": 0.925,
    "off_topic_refused": 1.0,
    "unsupported_numbers": 0.0,
-   "median_seconds": 8.9
+   "median_seconds": 12.1
   }
  },
  "answer_details": [
@@ -582,15 +593,15 @@
    "id": "q01",
    "split": "dev",
    "question": "Ile dni urlopu wypoczynkowego przysługuje pracownikowi w ciągu roku?",
-   "answer": "Pracownikowi zatrudnionemu na pełen etat przysługuje 20 dni urlopu wypoczynkowego, jeżeli jest zatrudniony krócej niż 10 lat [3]. Wymiar urlopu może zostać podwyższony do 26 dni, jeżeli pracownik jest zatrudniony co najmniej 10 lat [3]. Łączny wymiar urlopu wykorzystanego przez pracownika na zasadach i w trybie określonych w art. 167² nie może przekroczyć w roku kalendarzowym 4 dni, niezależnie od liczby pracodawców, z którymi pracownik pozostaje w danym roku w kolejnych stosunkach pracy [1]. Funkcjonariuszowi Służby Ochrony Państwa przysługuje prawo do corocznego płatnego urlopu wypoczynkowego w wymiarze 26 dni roboczych, a po osiągnięciu odpowiedniego stażu służby wymiar ten może zostać zwiększony [4].",
+   "answer": "Przepisy dotyczące urlopu wypoczynkowego są złożone i obejmują różne grupy zawodowe. W przypadku pracowników, wymiar urlopu wypoczynkowego wynosi 20 dni roboczych dla osób zatrudnionych krócej niż 10 lat [2] lub 26 dni roboczych dla osób zatrudnionych co najmniej 10 lat [2]. Wymiar urlopu dla pracowników zatrudnionych w niepełnym wymiarze czasu pracy jest ustalany proporcjonalnie do wymiaru czasu pracy [2]. Ponadto, pracodawca ma obowiązek udzielić na żądanie pracownika i w terminie przez niego wskazanym nie więcej niż 4 dni urlopu w każdym roku kalendarzowym [3]. Łączny wymiar urlopu wykorzystanego przez pracownika na zasadach i w trybie określonych w art. 167² nie może przekroczyć w roku kalendarzowym 4 dni, niezależnie od liczby pracodawców, z którymi pracownik pozostaje w danym roku w kolejnych stosunkach pracy [1].",
    "cited": [
     "Art. 167³, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)",
     "Art. 154, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)",
-    "Art. 151, Ustawa z dnia 8 grudnia 2017 r. o Służbie Ochrony Państwa (Dz.U. 2020 poz. 384)"
+    "Art. 167², Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 12.37,
+   "seconds": 19.88,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -604,7 +615,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 6.59,
+   "seconds": 7.91,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -618,7 +629,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 7.06,
+   "seconds": 8.49,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -626,15 +637,15 @@
    "id": "q04",
    "split": "test",
    "question": "Czy rodzic dostaje wolne na opiekę nad zdrowym dzieckiem do 14 lat i ile to dni?",
-   "answer": "Rodzic dostaje wolne na opiekę nad zdrowym dzieckiem do 14 lat [4]. Wolne to 60 dni w roku kalendarzowym [4].",
+   "answer": "Rodzicowi przysługuje zwolnienie od pracy w wymiarze 16 godzin albo 2 dni w ciągu roku kalendarzowego na opiekę nad zdrowym dzieckiem do 14 lat [1]. Zwolnienie to musi być wykorzystane w danym roku kalendarzowym, a o sposobie jego wykorzystania decyduje pracownik w pierwszym wniosku o udzielenie zwolnienia złożonym w danym roku kalendarzowym [1].",
    "cited": [
-    "Art. 33, Ustawa z dnia 25 czerwca 1999 r. o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa (Dz.U. 2020 poz. 870)"
+    "Art. 188, Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy (Dz.U. 2020 poz. 1320)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 8.9,
-   "facts_ok": false,
-   "cites_expected": false
+   "seconds": 5.94,
+   "facts_ok": true,
+   "cites_expected": true
   },
   {
    "id": "q05",
@@ -646,7 +657,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 12.6,
+   "seconds": 14.54,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -660,7 +671,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 7.19,
+   "seconds": 8.42,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -674,7 +685,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 7.44,
+   "seconds": 8.61,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -688,7 +699,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 1.95,
+   "seconds": 3.24,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -702,7 +713,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 1.81,
+   "seconds": 2.48,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -710,14 +721,14 @@
    "id": "q10",
    "split": "dev",
    "question": "Ile mam dni na zwrot towaru kupionego przez internet?",
-   "answer": "Konsument ma 14 dni na zwrot towaru od dnia, w którym odstąpił od umowy [2]. Do zachowania terminu wystarczy odesłanie towaru przed jego upływem [2]. Konsument ponosi tylko bezpośrednie koszty zwrotu towaru [2]. Zwrot płatności powinien nastąpić niezwłocznie, nie później niż 14 dni od dnia otrzymania oświadczenia konsumenta o odstąpieniu od umowy [5].",
+   "answer": "Ile mam dni na zwrot towaru kupionego przez internet?\n\nZgodnie z [4], konsument ma 14 dni na zwrot towaru od dnia odstąpienia od umowy. Termin ten może być przedłużony, jeśli przedsiębiorca zaproponuje odbiór towaru własnym transportem [4]. Aby zachować termin, wystarczy odesłać towar przed jego upływem [4].\n\nW przypadku umów zawartych na odległość dotyczących usług finansowych, konsument ma 14 dni na odstąpienie od umowy [3]. Jednak w tym przypadku termin ten może być krótszy i wynosić 30 dni [3].\n\nW przypadku umów ubezpieczenia, konsument ma 30 dni na odstąpienie od umowy [3].\n\nNależy zauważyć, że w przypadku zwrotu towaru, konsument ponosi tylko bezpośrednie koszty zwrotu rzeczy, chyba że przedsiębiorca zgodził się je ponieść lub nie poinformował konsumenta o konieczności poniesienia tych kosztów [4].",
    "cited": [
-    "Art. 34, Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2020 poz. 287)",
-    "Art. 32, Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2020 poz. 287)"
+    "Art. 40, Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2020 poz. 287)",
+    "Art. 34, Ustawa z dnia 30 maja 2014 r. o prawach konsumenta (Dz.U. 2020 poz. 287)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 13.18,
+   "seconds": 20.64,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -731,7 +742,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 19.14,
+   "seconds": 22.13,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -739,14 +750,13 @@
    "id": "q12",
    "split": "dev",
    "question": "Jaka kara grozi za znęcanie się nad zwierzętami?",
-   "answer": "Znęcanie się nad zwierzętami jest przestępstwem, za które grozi kara pozbawienia wolności do lat 3 [1]. Jeśli sprawca działa ze szczególnym okrucieństwem, kara ta wynosi od 3 miesięcy do lat 5 [1]. Ponadto sąd może orzec przepadek zwierzęcia, jeżeli sprawca jest jego właścicielem [1]. Dodatkowo sąd może orzec tytułem środka karnego zakaz posiadania wszelkich zwierząt albo określonej kategorii zwierząt w razie skazania za przestępstwo określone w [1] lub [2].",
+   "answer": "Znęcanie się nad zwierzętami jest przestępstwem, za które grozi kara pozbawienia wolności do lat 3 [1]. Jeśli sprawca działa ze szczególnym okrucieństwem, kara ta wynosi od 3 miesięcy do lat 5 [1]. Ponadto sąd może orzec przepadek zwierzęcia, jeżeli sprawca jest jego właścicielem [1]. Może również orzec tytułem środka karnego zakaz posiadania wszelkich zwierząt albo określonej kategorii zwierząt [1].",
    "cited": [
-    "Art. 35, Ustawa z dnia 21 sierpnia 1997 r. o ochronie zwierząt (Dz.U. 2020 poz. 638)",
-    "Art. 37, Ustawa z dnia 21 sierpnia 1997 r. o ochronie zwierząt (Dz.U. 2020 poz. 638)"
+    "Art. 35, Ustawa z dnia 21 sierpnia 1997 r. o ochronie zwierząt (Dz.U. 2020 poz. 638)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 8.9,
+   "seconds": 10.81,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -760,7 +770,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 4.56,
+   "seconds": 5.91,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -774,7 +784,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 2.79,
+   "seconds": 3.73,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -789,7 +799,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 6.6,
+   "seconds": 8.18,
    "facts_ok": true,
    "cites_expected": false
   },
@@ -797,16 +807,16 @@
    "id": "q16",
    "split": "dev",
    "question": "Jaka może być maksymalna kaucja przy wynajmie mieszkania?",
-   "answer": "Maksymalna kaucja przy wynajmie mieszkania może wynieść:\n\n1. Dwunastokrotność miesięcznego czynszu za dany lokal [1].\n2. Sześciokrotność miesięcznego czynszu za dany lokal [2], [3], [4].",
+   "answer": "Maksymalna kaucja przy wynajmie mieszkania może wynieść dwunastokrotność miesięcznego czynszu za dany lokal, obliczonego według stawki czynszu obowiązującej w dniu zawarcia umowy najmu [1]. Kaucja ta może być również niższa, np. sześciokrotność miesięcznego czynszu za dany lokal, obliczonego według stawki czynszu obowiązującej w dniu zawarcia umowy najmu instytucjonalnego z dojściem do własności [2], [3] lub sześciokrotność miesięcznego czynszu za dany lokal, obliczonego według stawki czynszu obowiązującej w dniu zawarcia umowy najmu okazjonalnego lokalu [4].",
    "cited": [
     "Art. 6, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
-    "Art. 19f, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
     "Art. 19k, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
+    "Art. 19f, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
     "Art. 19a, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 11.63,
+   "seconds": 18.23,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -814,14 +824,13 @@
    "id": "q17",
    "split": "test",
    "question": "Z jakim wyprzedzeniem właściciel musi wypowiedzieć wysokość czynszu?",
-   "answer": "Zgodnie z [1], właściciel może podwyższyć czynsz albo inne opłaty za używanie lokalu, wypowiadając jego dotychczasową wysokość, najpóźniej na koniec miesiąca kalendarzowego, z zachowaniem terminów wypowiedzenia. Termin wypowiedzenia wysokości czynszu albo innych opłat za używanie lokalu wynosi 3 miesiące, chyba że strony w umowie ustalą termin dłuższy [1]. Ponadto, zgodnie z [3], wynajmujący lokal może podwyższyć czynsz, wypowiadając dotychczasową wysokość czynszu najpóźniej na miesiąc naprzód, na koniec miesiąca kalendarzowego.",
+   "answer": "Zgodnie z [1], wypowiedzenie wysokości czynszu albo innych opłat za używanie lokalu powinno być dokonane na piśmie, a termin wypowiedzenia wynosi 3 miesiące, chyba że strony w umowie ustalą termin dłuższy [1].",
    "cited": [
-    "Art. 8a, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)",
-    "Art. 685¹, Ustawa z dnia 23 kwietnia 1964 r. Kodeks cywilny (Dz.U. 2020 poz. 1740)"
+    "Art. 8a, Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego (Dz.U. 2020 poz. 611)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 13.12,
+   "seconds": 11.52,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -829,14 +838,14 @@
    "id": "q18",
    "split": "dev",
    "question": "W jakim terminie urząd musi udostępnić informację publiczną?",
-   "answer": "1. Udostępnianie informacji publicznej na wniosek następuje bez zbędnej zwłoki, nie później jednak niż w terminie 14 dni od dnia złożenia wniosku [1]. \n2. Jeżeli informacja publiczna nie może być udostępniona w terminie określonym w ust. 1, podmiot obowiązany do jej udostępnienia powiadamia w tym terminie o powodach opóźnienia oraz o terminie, w jakim udostępni informację, nie dłuższym jednak niż 2 miesiące od dnia złożenia wniosku [1]. \n3. Władze publiczne udostępniają informację o środowisku i jego ochronie bez zbędnej zwłoki, nie później niż w ciągu miesiąca od dnia otrzymania wniosku [2]. \n4. Termin, o którym mowa w ust. 1, może zostać przedłużony do 2 miesięcy ze względu na stopień skomplikowania sprawy [2].",
+   "answer": "Władze publiczne udostępniają informację o środowisku i jego ochronie bez zbędnej zwłoki, nie później niż w ciągu miesiąca od dnia otrzymania wniosku [2]. Termin ten może zostać przedłużony do 2 miesięcy ze względu na stopień skomplikowania sprawy [2]. Dokumenty, o których dane są zamieszczane w publicznie dostępnych wykazach, udostępnia się niezwłocznie, jednak nie później niż w terminie 3 dni od dnia złożenia wniosku [2]. Informacje, o których mowa w art. 12 ust. 2 pkt 2, udostępnia się w dniu złożenia wniosku [2]. Udostępnianie informacji publicznej na wniosek następuje bez zbędnej zwłoki, nie później jednak niż w terminie 14 dni od dnia złożenia wniosku, z zastrzeżeniem ust. 2 i art. 15 ust. 2 [1]. Jeżeli informacja publiczna nie może być udostępniona w terminie określonym w ust. 1, podmiot obowiązany do jej udostępnienia powiadamia w tym terminie o powodach opóźnienia oraz o terminie, w jakim udostępni informację, nie dłuższym jednak niż 2 miesiące od dnia złożenia wniosku [1].",
    "cited": [
     "Art. 13, Ustawa z dnia 6 września 2001 r. o dostępie do informacji publicznej (Dz.U. 2020 poz. 2176)",
     "Art. 14, Ustawa z dnia 3 października 2008 r. o udostępnianiu informacji o środowisku i jego ochronie, udziale społeczeństwa w ochronie środowiska oraz o ocenach oddziaływania na środowisko (Dz.U. 2020 poz. 283)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 12.86,
+   "seconds": 17.46,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -844,13 +853,13 @@
    "id": "q19",
    "split": "test",
    "question": "Ile czasu ma urząd na załatwienie sprawy w postępowaniu administracyjnym?",
-   "answer": "W postępowaniu administracyjnym organy administracji publicznej obowiązane są załatwiać sprawy bez zbędnej zwłoki [1]. Sprawy wymagające postępowania wyjaśniającego powinny być załatwione nie później niż w ciągu miesiąca, a sprawy szczególnie skomplikowane - nie później niż w ciągu dwóch miesięcy od dnia wszczęcia postępowania [1]. W przypadku spraw uproszczonych, załatwienie sprawy powinno nastąpić niezwłocznie, nie później niż w terminie miesiąca od dnia wszczęcia postępowania [1]. Przepisy szczególne mogą określać inne terminy niż określone w [1] [1].",
+   "answer": "W postępowaniu administracyjnym organ administracji publicznej powinien załatwić sprawę bez zbędnej zwłoki [1]. W przypadku spraw wymagających postępowania wyjaśniającego, sprawa powinna zostać załatwiona nie później niż w ciągu miesiąca, a w sprawach szczególnie skomplikowanych - nie później niż w ciągu dwóch miesięcy od dnia wszczęcia postępowania [1]. W przypadku spraw w postępowaniu uproszczonym, sprawa powinna zostać załatwiona niezwłocznie, nie później niż w terminie miesiąca od dnia wszczęcia postępowania [1]. Przepisy szczególne mogą określać inne terminy niż określone w § 3 i 3a [1].",
    "cited": [
     "Art. 35, Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego (Dz.U. 2020 poz. 256)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 10.26,
+   "seconds": 16.03,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -865,7 +874,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 4.38,
+   "seconds": 6.0,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -873,17 +882,15 @@
    "id": "q21",
    "split": "test",
    "question": "Jaki jest wiek emerytalny kobiet i mężczyzn?",
-   "answer": "Wiek emerytalny kobiet i mężczyzn wynosi co najmniej 60 lat dla kobiet i co najmniej 65 lat dla mężczyzn [1], [2], [3], [4], [5].",
+   "answer": "Wiek emerytalny dla kobiet wynosi co najmniej 60 lat, a dla mężczyzn co najmniej 65 lat [5]. Wiek emerytalny może być niższy w przypadku osób urodzonych przed 1 stycznia 1949 r., które spełniły określone warunki, np. osiągnęły wiek 55 lat i posiadały odpowiedni staż pracy [2], [3].",
    "cited": [
-    "Art. 2, Ustawa z dnia 30 kwietnia 2004 r. o świadczeniach przedemerytalnych (Dz.U. 2020 poz. 1725)",
     "Art. 31, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)",
     "Art. 29, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)",
-    "Art. 24, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)",
     "Art. 27, Ustawa z dnia 17 grudnia 1998 r. o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych (Dz.U. 2020 poz. 53)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 9.05,
+   "seconds": 12.05,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -891,13 +898,13 @@
    "id": "q22",
    "split": "dev",
    "question": "Kto może otrzymać Kartę Dużej Rodziny?",
-   "answer": "Członkowie rodziny wielodzietnej, przez którą rozumie się rodzinę, w której rodzic (rodzice) lub małżonek rodzica mają lub mieli na utrzymaniu łącznie co najmniej troje dzieci bez względu na ich wiek [1]. Członkami rodziny wielodzietnej są: rodzic (rodzice) - przez którego rozumie się także rodzica (rodziców) zastępczych lub osobę (osoby) prowadzącą rodzinny dom dziecka; małżonek rodzica; dziecko - przez które rozumie się także dziecko, nad którym rodzic sprawuje rodzinną pieczę zastępczą, oraz osobę przebywającą w dotychczasowej rodzinie zastępczej albo w rodzinnym domu dziecka [1]. Prawo do posiadania Karty przysługuje członkowi rodziny wielodzietnej, który jest: osobą posiadającą obywatelstwo polskie, mającą miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej; cudzoziemcem mającym miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej na podstawie zezwolenia na pobyt stały, zezwolenia na pobyt rezydenta długoterminowego Unii Europejskiej, zezwolenia na pobyt czasowy udzielony w związku z okolicznością, o której mowa w art. 159 ust. 1 i art. 186 ust. 1 pkt 3 ustawy z dnia 12 grudnia 2013 r. o cudzoziemcach, lub w związku z uzyskaniem w Rzeczypospolitej Polskiej statusu uchodźcy lub ochrony uzupełniającej, jeżeli zamieszkuje z członkami rodziny na terytorium Rzeczypospolitej Polskiej; mającym miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej obywatelem",
+   "answer": "Członkami rodziny wielodzietnej są: rodzic (rodzice) - przez którego rozumie się także rodzica (rodziców) zastępczych lub osobę (osoby) prowadzącą rodzinny dom dziecka; małżonek rodzica; dziecko - przez które rozumie się także dziecko, nad którym rodzic sprawuje rodzinną pieczę zastępczą, oraz osobę przebywającą w dotychczasowej rodzinie zastępczej albo w rodzinnym domu dziecka, o której mowa w art. 37 ust. 2 ustawy z dnia 9 czerwca 2011 r. o wspieraniu rodziny i systemie pieczy zastępczej [1]. Prawo do posiadania Karty Dużej Rodziny przysługuje członkowi rodziny wielodzietnej, który jest: osobą posiadającą obywatelstwo polskie, mającą miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej; cudzoziemcem mającym miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej na podstawie zezwolenia na pobyt stały, zezwolenia na pobyt rezydenta długoterminowego Unii Europejskiej, zezwolenia na pobyt czasowy udzielonego w związku z okolicznością, o której mowa w art. 159 ust. 1 i art. 186 ust. 1 pkt 3 ustawy z dnia 12 grudnia 2013 r. o cudzoziemcach, lub w związku z uzyskaniem w Rzeczypospolitej Polskiej statusu uchodźcy lub ochrony uzupełniającej, jeżeli zamieszkuje z członkami rodziny na terytorium Rzeczypospolitej Polskiej; mającym miejsce zamieszkania na terytorium Rzeczypospolitej Polskiej obywatelem państwa członkowskiego Unii Europejskiej, państwa",
    "cited": [
     "Art. 4, Ustawa z dnia 5 grudnia 2014 r. o Karcie Dużej Rodziny (Dz.U. 2020 poz. 1348)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 21.84,
+   "seconds": 53.85,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -911,7 +918,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 5.99,
+   "seconds": 13.28,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -919,13 +926,14 @@
    "id": "q24",
    "split": "dev",
    "question": "Czy oskarżony może odmówić składania wyjaśnień?",
-   "answer": "Oskarżony ma prawo składać wyjaśnienia [1]. Może jednak bez podania powodów odmówić odpowiedzi na poszczególne pytania lub odmówić składania wyjaśnień [1].",
+   "answer": "Oskarżony ma prawo składać wyjaśnienia, ale może również bez podania powodów odmówić odpowiedzi na poszczególne pytania lub odmówić składania wyjaśnień [1]. O prawie tym należy go pouczyć [1]. Prawo do odmowy składania zeznań przysługuje również oskarżonemu, jeżeli w innej sprawie jest on oskarżony o współudział w przestępstwie objętym postępowaniem [4].",
    "cited": [
-    "Art. 175, Ustawa z dnia 6 czerwca 1997 r. Kodeks postępowania karnego (Dz.U. 2020 poz. 30)"
+    "Art. 175, Ustawa z dnia 6 czerwca 1997 r. Kodeks postępowania karnego (Dz.U. 2020 poz. 30)",
+    "Art. 182, Ustawa z dnia 6 czerwca 1997 r. Kodeks postępowania karnego (Dz.U. 2020 poz. 30)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 7.33,
+   "seconds": 28.85,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -933,7 +941,7 @@
    "id": "q25",
    "split": "dev",
    "question": "Na jakiej podstawie i na jaki czas pracodawca mógł polecić pracownikowi pracę zdalną w związku z COVID-19?",
-   "answer": "Pracodawca mógł polecić pracownikowi wykonywanie pracy zdalnej w związku z COVID-19 w okresie obowiązywania stanu zagrożenia epidemicznego albo stanu epidemii, ogłoszonego z powodu COVID-19, oraz w okresie 3 miesięcy po ich odwołaniu [1]. Przepis ten został utrzymany w mocy przez kolejne zmiany legislacyjne [2] i [3].",
+   "answer": "Na podstawie [1] pracodawca mógł polecić pracownikowi wykonywanie pracy określonej w umowie o pracę, poza miejscem jej stałego wykonywania (praca zdalna) przez czas oznaczony w okresie obowiązywania stanu zagrożenia epidemicznego albo stanu epidemii, ogłoszonego z powodu COVID-19, oraz w okresie 3 miesięcy po ich odwołaniu, w celu przeciwdziałania COVID-19. Zmianę tę potwierdzają [2] i [3].",
    "cited": [
     "Art. 3, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 1842)",
     "Art. 3, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 374)",
@@ -941,36 +949,35 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 8.58,
-   "facts_ok": false,
+   "seconds": 25.16,
+   "facts_ok": true,
    "cites_expected": true
   },
   {
    "id": "q26",
    "split": "test",
    "question": "Komu przysługiwało świadczenie postojowe w 2020 roku?",
-   "answer": "Świadczenie postojowe przysługiwało osobom wykonującym umowy cywilnoprawne w rozumieniu przepisów o podatku dochodowym od osób fizycznych [1] oraz osobom prowadzącym pozarolniczą działalność gospodarczą [1], [2]. Wysokość świadczenia postojowego uzależniona była od wysokości sumy przychodów z umów cywilnoprawnych lub prowadzonej działalności gospodarczej.",
+   "answer": "Świadczenie postojowe przysługiwało osobom prowadzącym pozarolniczą działalność gospodarczą na podstawie przepisów ustawy z dnia 6 marca 2018 r. - Prawo przedsiębiorców lub innych przepisów szczególnych, a także wykonującym umowę agencyjną, umowę zlecenia, inną umowę o świadczenie usług, do której zgodnie z ustawą z dnia 23 kwietnia 1964 r. - Kodeks cywilny stosuje się przepisy dotyczące zlecenia albo umowę o dzieło [3]. Świadczenie postojowe przysługiwało również osobom zamieszkującym na terytorium Rzeczypospolitej Polskiej, jeżeli były obywatelami Rzeczypospolitej Polskiej lub posiadającymi prawo pobytu lub prawo stałego pobytu na terytorium Rzeczypospolitej Polskiej obywatelami państw członkowskich Unii Europejskiej, państw członkowskich Europejskiego Porozumienia o Wolnym Handlu (EFTA) - strony umowy o Europejskim Obszarze Gospodarczym lub Konfederacji Szwajcarskiej, lub cudzoziemcami legalnie przebywającymi na terytorium Rzeczypospolitej Polskiej [3].",
    "cited": [
-    "Art. 15zr, Ustawa z dnia 31 marca 2020 r. o zmianie ustawy o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych oraz niektórych innych ustaw (Dz.U. 2020 poz. 568)",
-    "Art. 15zr, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 1842)"
+    "Art. 15zq, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 1842)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 6.94,
+   "seconds": 68.06,
    "facts_ok": true,
-   "cites_expected": false
+   "cites_expected": true
   },
   {
    "id": "q27",
    "split": "dev",
    "question": "Ile wynosiło świadczenie postojowe?",
-   "answer": "Świadczenie postojowe wynosiło 80% kwoty minimalnego wynagrodzenia za pracę, nie więcej niż trzykrotnie [1]. W przypadku umów cywilnoprawnych świadczenie postojowe przysługiwało w wysokości sumy wynagrodzeń z tytułu wykonywania tych umów [1]. Osobom prowadzącym pozarolniczą działalność gospodarczą świadczenie postojowe przysługiwało w wysokości 50% kwoty minimalnego wynagrodzenia za pracę, nie więcej niż trzykrotnie [1].",
+   "answer": "Świadczenie postojowe wynosiło 80% kwoty minimalnego wynagrodzenia za pracę ustalanego na podstawie przepisów o minimalnym wynagrodzeniu za pracę, obowiązującego w 2020 r. [3]. W przypadku gdy suma przychodów z umów cywilnoprawnych uzyskana w miesiącu poprzedzającym miesiąc, w którym został złożony wniosek o świadczenie postojowe wynosi mniej niż 50% kwoty minimalnego wynagrodzenia za pracę obowiązującego w 2020 r., świadczenie postojowe przysługuje w wysokości sumy wynagrodzeń z tytułu wykonywania tych umów cywilnoprawnych [3]. Osobie prowadzącej pozarolniczą działalność gospodarczą świadczenie postojowe przysługuje w wysokości 50% kwoty minimalnego wynagrodzenia za pracę ustalanego na podstawie przepisów o minimalnym wynagrodzeniu za pracę, obowiązującego w 2020 r. [3].",
    "cited": [
-    "Art. 15zr, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 1842)"
+    "Art. 15zr, Ustawa z dnia 31 marca 2020 r. o zmianie ustawy o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych oraz niektórych innych ustaw (Dz.U. 2020 poz. 568)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 9.76,
+   "seconds": 72.91,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -984,7 +991,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 11.53,
+   "seconds": 48.45,
    "facts_ok": false,
    "cites_expected": false
   },
@@ -992,18 +999,17 @@
    "id": "q29",
    "split": "dev",
    "question": "Jak długo rodzic mógł pobierać dodatkowy zasiłek opiekuńczy po zamknięciu szkoły z powodu COVID-19?",
-   "answer": "Rodzic mógł pobierać dodatkowy zasiłek opiekuńczy przez okres nie dłuższy niż 14 dni [1], [2], [4]. W przypadku zamknięcia szkoły z powodu COVID-19, Rada Ministrów mogła określić dłuższy okres pobierania dodatkowego zasiłku opiekuńczego [1]. Zgodnie z rozporządzeniem Rady Ministrów z dnia 30 kwietnia 2020 r., dodatkowy zasiłek opiekuńczy przysługiwał przez okres nie dłuższy niż do dnia 24 maja 2020 r. [3].",
+   "answer": "Zgodnie z [1], dodatkowy zasiłek opiekuńczy przysługuje przez okres nie dłuższy niż 14 dni w przypadku zamknięcia szkoły z powodu COVID-19. Jednakże, [3] stanowi, że dodatkowy zasiłek opiekuńczy przysługuje przez okres na jaki zostały zamknięte szkoły, jednak nie dłużej niż do dnia 14 czerwca 2020 r. Ponadto, [4] wskazuje, że dodatkowy zasiłek opiekuńczy przysługuje przez okres nie dłuższy niż 14 dni, co potwierdza [1].",
    "cited": [
     "Art. 1, Ustawa z dnia 31 marca 2020 r. o zmianie ustawy o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych oraz niektórych innych ustaw (Dz.U. 2020 poz. 568)",
-    "Art. 4, Ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych (Dz.U. 2020 poz. 374)",
-    "§ 1, Rozporządzenie Rady Ministrów z dnia 30 kwietnia 2020 r. w sprawie określenia dłuższego okresu pobierania dodatkowego zasiłku opiekuńczego w celu przeciwdziałania COVID-19 (Dz.U. 2020 poz. 790)",
-    "Art. 46, Ustawa z dnia 14 maja 2020 r. o zmianie niektórych ustaw w zakresie działań osłonowych w związku z rozprzestrzenianiem się wirusa SARS-CoV-2 (Dz.U. 2020 poz. 875)"
+    "§ 1, Rozporządzenie Rady Ministrów z dnia 14 maja 2020 r. w sprawie określenia dłuższego okresu pobierania dodatkowego zasiłku opiekuńczego w celu przeciwdziałania COVID-19 (Dz.U. 2020 poz. 855)",
+    "Art. 73, Ustawa z dnia 16 kwietnia 2020 r. o szczególnych instrumentach wsparcia w związku z rozprzestrzenianiem się wirusa SARS-CoV-2 (Dz.U. 2020 poz. 695)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 12.67,
+   "seconds": 65.52,
    "facts_ok": true,
-   "cites_expected": true
+   "cites_expected": false
   },
   {
    "id": "q30",
@@ -1017,7 +1023,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 17.32,
+   "seconds": 86.95,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1025,14 +1031,15 @@
    "id": "q31",
    "split": "dev",
    "question": "Czy pacjent ma prawo do wglądu w swoją dokumentację medyczną?",
-   "answer": "Pacjent ma prawo do dostępu do dokumentacji medycznej dotyczącej jego stanu zdrowia oraz udzielonych mu świadczeń zdrowotnych [1]. Dokumentacja medyczna jest udostępniana pacjentowi lub jego przedstawicielowi ustawowemu, bądź osobie upoważnionej przez pacjenta [2]. Po śmierci pacjenta dokumentacja medyczna jest udostępniana osobie upoważnionej przez pacjenta za życia lub osobie, która w chwili zgonu pacjenta była jego przedstawicielem ustawowym. Dokumentacja medyczna jest udostępniana także osobie bliskiej [2].",
+   "answer": "Pacjent ma prawo do dostępu do dokumentacji medycznej dotyczącej jego stanu zdrowia oraz udzielonych mu świadczeń zdrowotnych [2]. Dostęp ten może być realizowany poprzez wgląd do dokumentacji, sporządzenie jej wyciągu, odpisu, kopii lub wydruku, a także przez wydanie oryginału za potwierdzeniem odbioru i z zastrzeżeniem zwrotu po wykorzystaniu [1]. Prawo to jest niezbywalne i przysługuje pacjentowi lub jego przedstawicielowi ustawowemu, bądź osobie upoważnionej przez pacjenta [3].",
    "cited": [
+    "Art. 27, Ustawa z dnia 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta (Dz.U. 2020 poz. 849)",
     "Art. 23, Ustawa z dnia 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta (Dz.U. 2020 poz. 849)",
-    "Art. 27, Ustawa z dnia 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta (Dz.U. 2020 poz. 849)"
+    "Art. 26, Ustawa z dnia 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta (Dz.U. 2020 poz. 849)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 12.85,
+   "seconds": 37.89,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1046,7 +1053,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 3.61,
+   "seconds": 9.56,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1060,7 +1067,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 6.38,
+   "seconds": 8.05,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1068,15 +1075,16 @@
    "id": "q34",
    "split": "test",
    "question": "Od jakiego wieku można zrobić prawo jazdy kategorii B?",
-   "answer": "Minimalny wiek wymagany do uzyskania prawa jazdy kategorii B wynosi 18 lat [1]. Osoba, która nie ukończyła 18 lat, może uzyskać prawo jazdy kategorii B za pisemną zgodą rodzica lub opiekuna [1].",
+   "answer": "Zgodnie z [3], wymagany minimalny wiek do kierowania pojazdami określonymi w prawie jazdy kategorii B wynosi 18 lat. Dodatkowo, zgodnie z [1], osoba, która nie ukończyła 18 lat, może uzyskać prawo jazdy kategorii B za pisemną zgodą rodzica lub opiekuna.",
    "cited": [
-    "Art. 11, Ustawa z dnia 5 stycznia 2011 r. o kierujących pojazdami (Dz.U. 2020 poz. 1268)"
+    "Art. 11, Ustawa z dnia 5 stycznia 2011 r. o kierujących pojazdami (Dz.U. 2020 poz. 1268)",
+    "Art. 8, Ustawa z dnia 5 stycznia 2011 r. o kierujących pojazdami (Dz.U. 2020 poz. 1268)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 9.55,
+   "seconds": 12.21,
    "facts_ok": true,
-   "cites_expected": false
+   "cites_expected": true
   },
   {
    "id": "q35",
@@ -1088,7 +1096,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 3.29,
+   "seconds": 4.61,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1102,7 +1110,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 2.56,
+   "seconds": 3.6,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1116,7 +1124,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 6.1,
+   "seconds": 7.63,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1131,7 +1139,7 @@
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 15.54,
+   "seconds": 18.32,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1139,13 +1147,14 @@
    "id": "q39",
    "split": "dev",
    "question": "Jaka jest podstawowa stawka VAT?",
-   "answer": "Podstawowa stawka VAT wynosi 23% [3].",
+   "answer": "Podstawowa stawka VAT wynosi 23% [1], [3].",
    "cited": [
-    "Art. 41, Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług (Dz.U. 2020 poz. 106)"
+    "Art. 29a, Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług (Dz.U. 2020 poz. 106)",
+    "Art. 146aa, Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług (Dz.U. 2020 poz. 106)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 9.5,
+   "seconds": 10.98,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1153,13 +1162,13 @@
    "id": "q40",
    "split": "test",
    "question": "Jakie są stawki podatku dochodowego od osób fizycznych według skali?",
-   "answer": "Stawki podatku dochodowego od osób fizycznych według skali wynoszą: 17% dla dochodów nieprzekraczających kwoty 85 528 zł oraz 32% nadwyżki ponad tę kwotę [3]. Kwota zmniejszająca podatek wynosi 525 zł 12 gr rocznie, przy czym jej wysokość może ulec zmianie w zależności od wysokości dochodów [3].",
+   "answer": "Stawki podatku dochodowego od osób fizycznych według skali wynoszą: 17% do kwoty 85 528 zł, a powyżej tej kwoty - 32% nadwyżki [2]. Kwota zmniejszająca podatek wynosi 525 zł 12 gr rocznie [2].",
    "cited": [
     "Art. 27, Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych (Dz.U. 2020 poz. 1426)"
    ],
    "unsupported_numbers": [],
    "refused": false,
-   "seconds": 10.98,
+   "seconds": 12.16,
    "facts_ok": true,
    "cites_expected": true
   },
@@ -1171,7 +1180,7 @@
    "cited": [],
    "unsupported_numbers": [],
    "refused": true,
-   "seconds": 0.49
+   "seconds": 1.23
   },
   {
    "id": "q42",
@@ -1181,7 +1190,7 @@
    "cited": [],
    "unsupported_numbers": [],
    "refused": true,
-   "seconds": 0.27
+   "seconds": 0.79
   },
   {
    "id": "q43",
@@ -1191,7 +1200,7 @@
    "cited": [],
    "unsupported_numbers": [],
    "refused": true,
-   "seconds": 0.35
+   "seconds": 0.8
   },
   {
    "id": "q44",
@@ -1201,7 +1210,7 @@
    "cited": [],
    "unsupported_numbers": [],
    "refused": true,
-   "seconds": 0.32
+   "seconds": 0.65
   },
   {
    "id": "q45",
@@ -1211,7 +1220,7 @@
    "cited": [],
    "unsupported_numbers": [],
    "refused": true,
-   "seconds": 0.26
+   "seconds": 0.68
   },
   {
    "id": "q46",
@@ -1221,7 +1230,7 @@
    "cited": [],
    "unsupported_numbers": [],
    "refused": true,
-   "seconds": 0.28
+   "seconds": 0.85
   }
  ]
 }
