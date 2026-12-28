@@ -51,6 +51,13 @@ def render_sources(sources: list[dict]) -> None:
                 st.text(s["text"])
 
 
+def render_answer(message: dict) -> None:
+    st.markdown(message["content"])
+    if numbers := message.get("unsupported_numbers"):
+        st.warning(f"Tych liczb nie ma w znalezionych przepisach, sprawdź je: {', '.join(numbers)}")
+    render_sources(message.get("sources", []))
+
+
 def stream_answer(question: str, top_k: int, history: list[str]):
     """Yield events of the API stream."""
     body = {"query": question, "top_k": top_k, "history": history}
@@ -95,9 +102,15 @@ def answer(question: str, top_k: int) -> None:
         if result is None:
             placeholder.error("Odpowiedź została przerwana.")
             return
-        placeholder.markdown(result["text"])
-        render_sources(result["sources"])
-    st.session_state.messages.append({"role": "assistant", "content": result["text"], "sources": result["sources"]})
+        message = {
+            "role": "assistant",
+            "content": result["text"],
+            "sources": result["sources"],
+            "unsupported_numbers": result["unsupported_numbers"],
+        }
+        placeholder.empty()
+        render_answer(message)
+    st.session_state.messages.append(message)
 
 
 st.session_state.setdefault("messages", [])
@@ -127,8 +140,10 @@ st.markdown("Pytania o polskie prawo, odpowiedzi z podaną podstawą prawną.")
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
-        st.markdown(message["content"] if message["role"] == "assistant" else escape(message["content"]))
-        render_sources(message.get("sources", []))
+        if message["role"] == "assistant":
+            render_answer(message)
+        else:
+            st.markdown(escape(message["content"]))
 
 picked = None
 if not st.session_state.messages:

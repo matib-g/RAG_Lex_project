@@ -1,5 +1,7 @@
+from dataclasses import replace
+
 from src.data_ingestion.parser import parse_act
-from src.rag.retriever import expand_query
+from src.rag.retriever import HybridRetriever, expand_query
 from src.utils.text import lemmatize
 from tests.conftest import LABOUR_CODE, FakeEmbedder
 
@@ -45,3 +47,21 @@ def test_long_provision_is_cut_around_the_match(retriever, store):
     retriever.max_provision_chars = 60
     hit = retriever.search("wymiar urlopu", top_k=1)[0]
     assert hit.text.endswith("(...)") or len(hit.text) <= 60
+
+
+class KeywordReranker:
+    def score(self, question, passages):
+        return [5.0 if "nadliczbowych" in p else -1.0 for p in passages]
+
+
+def test_reranker_decides_the_order(store):
+    hits = HybridRetriever(store, FakeEmbedder(), KeywordReranker()).search("urlop pracownika", top_k=2)
+    assert hits[0].label == "Art. 151¹" and hits[0].relevance == 5.0
+
+
+def test_identical_provision_from_two_acts_is_returned_once(store, retriever, labour_info):
+    copy = replace(labour_info, pos=99)
+    chunks = parse_act(LABOUR_CODE, copy)
+    store.replace_acts([copy], chunks, FakeEmbedder().encode([c.search_text for c in chunks]))
+    labels = [h.label for h in retriever.search("wymiar urlopu pracownika", top_k=5)]
+    assert labels.count("Art. 154") == 1

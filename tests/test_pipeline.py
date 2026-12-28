@@ -1,4 +1,4 @@
-from src.rag.pipeline import RAGPipeline, mark_cited
+from src.rag.pipeline import RAGPipeline, mark_cited, unsupported_numbers
 from src.rag.prompts import NO_ANSWER
 from tests.conftest import FakeLLM
 
@@ -60,3 +60,9 @@ def test_mark_cited_handles_grouped_references():
     sources = [{"id": 1}, {"id": 2}]
     assert mark_cited("Tak [1, 2, 7].", sources) == "Tak [1, 2]."
     assert all(s["cited"] for s in sources)
+
+
+def test_numbers_missing_from_sources_are_reported():
+    sources = [{"citation": "Art. 27", "amends": "", "text": "| 85 528 | 17% | 18,30 zł"}]
+    answer = "1. Stawka to 17% do 85 528 zł [1], a potem 12% do 120.000 zł w 2020 r."
+    assert unsupported_numbers(answer, "Podatek w 2020?", sources) == ["12", "120000"]

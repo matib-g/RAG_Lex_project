@@ -46,3 +46,10 @@ def test_split_lines_respects_limit_and_keeps_all_words():
 def test_split_lines_does_not_break_after_abbreviation():
     text = "Kwotę określa art. 5 ust. 2 ustawy (Dz. U. poz. 10). Następne zdanie jest osobne."
     assert split_lines([text], 60)[0].endswith("poz. 10).")
+
+
+def test_table_rows_keep_empty_cells():
+    html = """<div class="parts"><table><tr><td></td><td>ponad</td><td>do</td></tr>
+    <tr><td></td><td>&nbsp;</td><td><div>85 528</div></td></tr><tr><td></td><td></td><td></td></tr></table></div>"""
+    (chunk,) = parse_act(html, ActInfo("DU", 2020, 1))
+    assert chunk.text == "ponad | do\n- | 85 528"

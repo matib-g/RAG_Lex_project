@@ -61,6 +61,7 @@ def query(body: QueryRequest, pipeline=Depends(get_pipeline)):
         answer=answer.text,
         sources=answer.sources,
         from_cache=answer.from_cache,
+        unsupported_numbers=answer.unsupported_numbers,
         timings=answer.timings,
     )
 

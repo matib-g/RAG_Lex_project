@@ -29,6 +29,7 @@ _BLOCK_TAGS = {"div", "p", "section", "tr", "li", "ul", "ol", "table", "h1", "h2
 _MAX_TITLE_CHARS = 160
 _GROUPING_UNITS = {"unit_part", "unit_book", "unit_titl", "unit_bran", "unit_chpt", "unit_schp"}
 _SUPERSCRIPT = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+_CELL_END = "\x1f"
 _BARE_MARKER = re.compile(r"^(?:[-–]|\d+[a-z]*[.)]|[a-z]{1,2}\))$")
 _CONSOLIDATED = re.compile(r"Tekst jednolity (.+)", re.IGNORECASE)
 _CONSOLIDATED_TITLE = re.compile(r"ogłoszenia jednolitego tekstu (.+)", re.IGNORECASE)
@@ -95,6 +96,16 @@ def _clean(text: str) -> str:
     return re.sub(r"\s+([.,;:)⁰¹²³⁴⁵⁶⁷⁸⁹])", r"\1", text)
 
 
+def _table_row(raw: str) -> str:
+    """Render cells as "a | b"; an empty cell is kept as "-", because its position matters."""
+    cells = [_clean(cell) for cell in raw.split(_CELL_END)][:-1]
+    if not any(cells):
+        return ""
+    if not cells[0]:  # the API puts an empty spacer in the first column
+        cells = cells[1:]
+    return " | ".join(cell or "-" for cell in cells)
+
+
 def _is_provision(el) -> bool:
     """Articles are provisions; "§" is one only outside an article (regulations)."""
     kind = _unit_type(el)
@@ -139,7 +150,7 @@ def _render(el, stop_at_provisions: bool = True) -> list[str]:
             walk(child, False)
             lines[-1] += child.tail or ""
         if node.tag == "td":
-            lines[-1] += " ; "
+            lines[-1] += _CELL_END
         if is_label:
             lines[-1] += " "
         elif is_unit:
@@ -151,8 +162,8 @@ def _render(el, stop_at_provisions: bool = True) -> list[str]:
 
     walk(el, True)
     merged: list[str] = []
-    for line in (_clean(raw) for raw in lines):
-        if not line or line == ";":
+    for line in (_table_row(raw) if _CELL_END in raw else _clean(raw) for raw in lines):
+        if not line:
             continue
         if merged and _BARE_MARKER.match(merged[-1]):
             merged[-1] += " " + line

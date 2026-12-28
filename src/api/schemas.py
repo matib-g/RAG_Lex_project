@@ -41,6 +41,7 @@ class QueryResponse(BaseModel):
     answer: str
     sources: list[Source]
     from_cache: bool
+    unsupported_numbers: list[str] = Field(description="Liczby z odpowiedzi, których nie ma w źródłach")
     timings: dict[str, float]
 
 

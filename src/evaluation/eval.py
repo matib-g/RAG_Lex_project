@@ -90,6 +90,7 @@ def evaluate_answers(pipeline: RAGPipeline, questions: list[dict]) -> list[dict]
             "question": q["question"],
             "answer": answer.text,
             "cited": [s["citation"] for s in cited],
+            "unsupported_numbers": answer.unsupported_numbers,
             "refused": is_refusal(answer.text),
             "seconds": round(time.perf_counter() - started, 2),
         }
@@ -115,11 +116,9 @@ def run_evaluation(questions_path: Path, output_path: Path, with_answers: bool =
         pipeline = build_pipeline(use_cache=False)
         retriever = pipeline.retriever
     else:
-        from src.database.store import LegalStore
-        from src.models.embedding import EmbeddingModel
-        from src.rag.retriever import HybridRetriever
+        from src.rag.factory import build_retriever
 
-        retriever = HybridRetriever(LegalStore(), EmbeddingModel())
+        retriever = build_retriever()
 
     rows = evaluate_retrieval(retriever, answerable)
     report: dict = {
@@ -145,6 +144,7 @@ def run_evaluation(questions_path: Path, output_path: Path, with_answers: bool =
                 "facts_correct": _rate([a["facts_ok"] for a in real]),
                 "cites_expected_provision": _rate([a["cites_expected"] for a in real]),
                 "off_topic_refused": _rate([a["refused"] for a in off_topic]),
+                "unsupported_numbers": _rate([bool(a["unsupported_numbers"]) for a in real]),
                 "median_seconds": round(statistics.median(a["seconds"] for a in real), 1),
             }
         report["answer_details"] = answers

@@ -16,9 +16,10 @@ from src.utils.logger import setup_logger
 
 logger = setup_logger("rag_pipeline")
 
-# Below this similarity of the best hit the question is not about anything in the index
-# (calibrated on the evaluation set, see README).
-MIN_SIMILARITY = 0.55
+# When even the best hit scores below the threshold, the question is not about statutes.
+# Calibrated on the "dev" questions, where the scores of both groups do not overlap.
+MIN_RELEVANCE = 0.6  # reranker score
+MIN_SIMILARITY = 0.55  # cosine similarity, used without the reranker
 _TEMPLATE_RESERVE = 64
 _CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 
@@ -29,7 +30,15 @@ class Answer:
     text: str = ""
     sources: list[dict] = field(default_factory=list)
     from_cache: bool = False
+    unsupported_numbers: list[str] = field(default_factory=list)
     timings: dict[str, float] = field(default_factory=dict)
+
+
+def is_on_topic(hits: list[Hit]) -> bool:
+    scores = [h.relevance for h in hits if h.relevance is not None]
+    if scores:
+        return max(scores) >= MIN_RELEVANCE
+    return any(h.similarity >= MIN_SIMILARITY for h in hits)
 
 
 def source_dict(hit: Hit) -> dict:
@@ -65,6 +74,26 @@ def mark_cited(text: str, sources: list[dict]) -> str:
     for source in sources:
         source["cited"] = source["id"] in used
     return re.sub(r" +([.,])", r"\1", text).strip()
+
+
+def unsupported_numbers(text: str, question: str, sources: list[dict]) -> list[str]:
+    """Numbers in the answer that occur neither in the sources nor in the question.
+
+    Amounts, rates and deadlines are what a small model is most likely to recall from its
+    training data instead of the provision, and what a reader is most likely to rely on.
+    """
+
+    def numbers(value: str) -> list[str]:
+        value = re.sub(r"(?<=\d)[\s\xa0](?=\d{3}\b)", "", value)  # "85 528" -> "85528"
+        value = re.sub(r"(?<=\d)\.(?=\d{3}\b)", "", value)
+        return re.findall(r"\d+(?:,\d+)?", value)
+
+    known = set(numbers(question))
+    for source in sources:
+        known.update(numbers(f"{source['citation']} {source['amends']} {source['text']}"))
+    text = _CITATION.sub("", text)
+    text = re.sub(r"^\s*\d+\.\s", "", text, flags=re.MULTILINE)  # numbering of list items
+    return [n for n in dict.fromkeys(numbers(text)) if n not in known]
 
 
 class RAGPipeline:
@@ -116,12 +145,13 @@ class RAGPipeline:
 
         hits = self.retriever.search(search_question, top_k)
         retrieval_s = time.perf_counter() - started
-        if not hits or max(h.similarity for h in hits) < MIN_SIMILARITY:
+        if not is_on_topic(hits):
             yield {"type": "sources", "sources": [], "search_question": search_question}
             yield {
                 "type": "done",
                 "text": NO_ANSWER,
                 "sources": [],
+                "unsupported_numbers": [],
                 "from_cache": False,
                 "timings": {"retrieval_s": round(retrieval_s, 3), "total_s": round(retrieval_s, 3)},
             }
@@ -140,6 +170,7 @@ class RAGPipeline:
         result = {
             "text": text,
             "sources": sources,
+            "unsupported_numbers": unsupported_numbers(text, search_question, sources),
             "timings": {"retrieval_s": round(retrieval_s, 3), "total_s": round(total_s, 3)},
         }
         logger.info("Answered in %.1fs (retrieval %.2fs)", total_s, retrieval_s)
@@ -152,4 +183,5 @@ class RAGPipeline:
         for event in self.stream(question, top_k, history):
             if event["type"] == "done":
                 final = event
-        return Answer(question, final["text"], final["sources"], final["from_cache"], final["timings"])
+        fields = ("text", "sources", "from_cache", "unsupported_numbers", "timings")
+        return Answer(question, **{name: final[name] for name in fields})

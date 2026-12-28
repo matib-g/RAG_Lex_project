@@ -28,11 +28,9 @@ def cmd_reindex(args) -> None:
 
 def cmd_search(args) -> None:
     """Retrieval only: show matching provisions without running the LLM."""
-    from src.database.store import LegalStore
-    from src.models.embedding import EmbeddingModel
-    from src.rag.retriever import HybridRetriever
+    from src.rag.factory import build_retriever
 
-    for hit in HybridRetriever(LegalStore(), EmbeddingModel()).search(args.question, args.top_k):
+    for hit in build_retriever().search(args.question, args.top_k):
         print(f"[{hit.rank}] {hit.citation}\n    podobieństwo {hit.similarity:.2f} | {hit.status}\n    {hit.url}")
         print("    " + hit.text[:300].replace("\n", "\n    ") + "\n")
 

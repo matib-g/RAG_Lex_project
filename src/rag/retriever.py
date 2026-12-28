@@ -1,4 +1,4 @@
-"""Hybrid retrieval: vector search + BM25, fused with Reciprocal Rank Fusion."""
+"""Hybrid retrieval: vector search + BM25, fused with Reciprocal Rank Fusion, then reranked."""
 
 from __future__ import annotations
 
@@ -8,12 +8,18 @@ from dataclasses import dataclass, field
 
 from src.database.store import LegalStore
 from src.models.embedding import EmbeddingModel
+from src.models.reranker import Reranker
 from src.utils.logger import setup_logger
 
 logger = setup_logger("retriever")
 
-RRF_K = 60
-CANDIDATES = 60
+# Chosen on the "dev" half of the evaluation set.
+RRF_K = 10
+CANDIDATES = 200
+TEXT_WEIGHT = 0.5
+RERANK_POOL = 20  # provisions passed to the reranker
+MAX_RELEVANCE_GAP = 3.0  # provisions scored much lower than the best one only distract the LLM
+RERANK_CHUNKS = 2  # best chunks of each provision that are scored
 
 # Colloquial abbreviations people type vs. the wording used in statutes.
 _EXPANSIONS = {
@@ -44,6 +50,7 @@ class Hit:
     text: str
     score: float
     similarity: float
+    relevance: float | None = None  # reranker score, unbounded
     rank: int = 0
     matched_ids: list[int] = field(default_factory=list)
 
@@ -78,18 +85,20 @@ class HybridRetriever:
         self,
         store: LegalStore,
         embedder: EmbeddingModel,
+        reranker: Reranker | None = None,
         dense_weight: float = 1.0,
-        text_weight: float = 1.0,
+        text_weight: float = TEXT_WEIGHT,
         max_provision_chars: int = 2200,
     ):
         self.store = store
         self.embedder = embedder
+        self.reranker = reranker
         self.dense_weight = dense_weight
         self.text_weight = text_weight
         self.max_provision_chars = max_provision_chars
 
-    def search(self, query: str, top_k: int = 5) -> list[Hit]:
-        query = expand_query(query)
+    def search(self, question: str, top_k: int = 5) -> list[Hit]:
+        query = expand_query(question)
         embedding = self.embedder.encode([query])[0]
         dense = self.store.search_vectors(embedding, CANDIDATES) if self.dense_weight else []
         lexical = self.store.search_text(query, CANDIDATES) if self.text_weight else []
@@ -111,7 +120,13 @@ class HybridRetriever:
         def group_score(items: list[tuple[float, dict]]) -> float:
             return items[0][0] + 0.1 * sum(s for s, _ in items[1:4])
 
-        ranked = sorted(groups.values(), key=group_score, reverse=True)[:top_k]
+        ranked = sorted(groups.values(), key=group_score, reverse=True)
+        relevance: dict[str, float] = {}
+        if self.reranker and ranked:
+            ranked, relevance = self._rerank(question, ranked[:RERANK_POOL])
+            floor = max(relevance.values()) - MAX_RELEVANCE_GAP
+            ranked = [items for items in ranked if relevance[items[0][1]["provision_id"]] >= floor]
+        ranked = self._without_duplicates(ranked)[:top_k]
         missing = [c["id"] for items in ranked for _, c in items if c["id"] not in similarity]
         similarity |= self.store.similarities(embedding, missing)
         hits = []
@@ -130,11 +145,38 @@ class HybridRetriever:
                     text=self._provision_text(best["provision_id"], matched),
                     score=group_score(items),
                     similarity=max((similarity.get(i, 0.0) for i in matched), default=0.0),
+                    relevance=relevance.get(best["provision_id"]),
                     rank=rank,
                     matched_ids=matched,
                 )
             )
         return hits
+
+    @staticmethod
+    def _without_duplicates(groups: list[list[tuple[float, dict]]]) -> list[list[tuple[float, dict]]]:
+        """The same article is often published twice: in an amending act and in a consolidated text."""
+        seen: set[tuple[str, str]] = set()
+        unique = []
+        for items in groups:
+            chunk = items[0][1]
+            key = (chunk["label"], " ".join(chunk["text"].split())[:200].lower())
+            if key not in seen:
+                seen.add(key)
+                unique.append(items)
+        return unique
+
+    def _rerank(self, question: str, groups: list[list[tuple[float, dict]]]) -> tuple[list, dict[str, float]]:
+        """Order provisions by their best-matching chunk according to the cross-encoder."""
+        passages, owners = [], []
+        for items in groups:
+            for _, chunk in items[:RERANK_CHUNKS]:
+                header = " | ".join(p for p in (chunk["act_title"][:160], chunk["section"], chunk["label"]) if p)
+                passages.append(f"{header}\n{chunk['text']}")
+                owners.append(chunk["provision_id"])
+        relevance: dict[str, float] = {}
+        for owner, score in zip(owners, self.reranker.score(question, passages)):
+            relevance[owner] = max(score, relevance.get(owner, float("-inf")))
+        return sorted(groups, key=lambda items: relevance[items[0][1]["provision_id"]], reverse=True), relevance
 
     def _provision_text(self, provision_id: str, matched: list[int]) -> str:
         """Whole article when it is short; otherwise the matching chunks with their neighbours."""
