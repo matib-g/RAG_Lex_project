@@ -1,0 +1,835 @@
+[
+ {
+  "id": "q01",
+  "split": "dev",
+  "question": "Ile dni urlopu wypoczynkowego przysługuje pracownikowi w ciągu roku?",
+  "expected": [
+   {
+    "act": "DU_2020_1320",
+    "provisions": [
+     "154"
+    ]
+   }
+  ],
+  "facts": [
+   "20( dni| lub| albo| i)",
+   "26 dni"
+  ]
+ },
+ {
+  "id": "q02",
+  "split": "test",
+  "question": "Jaki jest okres wypowiedzenia umowy o pracę na czas nieokreślony?",
+  "expected": [
+   {
+    "act": "DU_2020_1320",
+    "provisions": [
+     "36"
+    ]
+   }
+  ],
+  "facts": [
+   "2 tygodnie",
+   "1 miesiąc",
+   "3 miesiące"
+  ]
+ },
+ {
+  "id": "q03",
+  "split": "dev",
+  "question": "Ile trwa urlop macierzyński po urodzeniu jednego dziecka?",
+  "expected": [
+   {
+    "act": "DU_2020_1320",
+    "provisions": [
+     "180"
+    ]
+   }
+  ],
+  "facts": [
+   "20 tygodni"
+  ]
+ },
+ {
+  "id": "q04",
+  "split": "test",
+  "question": "Czy rodzic dostaje wolne na opiekę nad zdrowym dzieckiem do 14 lat i ile to dni?",
+  "expected": [
+   {
+    "act": "DU_2020_1320",
+    "provisions": [
+     "188"
+    ]
+   }
+  ],
+  "facts": [
+   "2 dni|dwa dni|dwóch dni|16 godzin"
+  ]
+ },
+ {
+  "id": "q05",
+  "split": "dev",
+  "question": "Kiedy pracodawca może zwolnić pracownika dyscyplinarnie bez wypowiedzenia?",
+  "expected": [
+   {
+    "act": "DU_2020_1320",
+    "provisions": [
+     "52"
+    ]
+   }
+  ],
+  "facts": [
+   "ciężk"
+  ]
+ },
+ {
+  "id": "q06",
+  "split": "test",
+  "question": "Jaki dodatek należy się za pracę w nadgodzinach?",
+  "expected": [
+   {
+    "act": "DU_2020_1320",
+    "provisions": [
+     "151¹",
+     "151"
+    ]
+   }
+  ],
+  "facts": [
+   "100%",
+   "50%"
+  ]
+ },
+ {
+  "id": "q07",
+  "split": "dev",
+  "question": "Ile godzin dziennie i tygodniowo może maksymalnie wynosić czas pracy?",
+  "expected": [
+   {
+    "act": "DU_2020_1320",
+    "provisions": [
+     "129"
+    ]
+   }
+  ],
+  "facts": [
+   "8 godzin",
+   "40 godzin"
+  ]
+ },
+ {
+  "id": "q08",
+  "split": "test",
+  "question": "Ile wynosi minimalne wynagrodzenie za pracę w 2021 roku?",
+  "expected": [
+   {
+    "act": "DU_2020_1596",
+    "provisions": [
+     "1"
+    ]
+   }
+  ],
+  "facts": [
+   "2800"
+  ]
+ },
+ {
+  "id": "q09",
+  "split": "dev",
+  "question": "Jaka jest minimalna stawka godzinowa w 2021 r.?",
+  "expected": [
+   {
+    "act": "DU_2020_1596",
+    "provisions": [
+     "2"
+    ]
+   }
+  ],
+  "facts": [
+   "18,30"
+  ]
+ },
+ {
+  "id": "q10",
+  "split": "dev",
+  "question": "Ile mam dni na zwrot towaru kupionego przez internet?",
+  "expected": [
+   {
+    "act": "DU_2020_287",
+    "provisions": [
+     "27",
+     "34"
+    ]
+   }
+  ],
+  "facts": [
+   "14 dni"
+  ]
+ },
+ {
+  "id": "q11",
+  "split": "test",
+  "question": "W jakich przypadkach konsument nie może odstąpić od umowy zawartej na odległość?",
+  "expected": [
+   {
+    "act": "DU_2020_287",
+    "provisions": [
+     "38"
+    ]
+   }
+  ],
+  "facts": [
+   "usług"
+  ]
+ },
+ {
+  "id": "q12",
+  "split": "dev",
+  "question": "Jaka kara grozi za znęcanie się nad zwierzętami?",
+  "expected": [
+   {
+    "act": "DU_2020_638",
+    "provisions": [
+     "35"
+    ]
+   }
+  ],
+  "facts": [
+   "3|trzech|5|pięciu"
+  ]
+ },
+ {
+  "id": "q13",
+  "split": "test",
+  "question": "Czy można trzymać psa na łańcuchu cały czas?",
+  "expected": [
+   {
+    "act": "DU_2020_638",
+    "provisions": [
+     "9"
+    ]
+   }
+  ],
+  "facts": [
+   "12 godzin",
+   "3 m"
+  ]
+ },
+ {
+  "id": "q14",
+  "split": "dev",
+  "question": "Jak długo ważny jest dowód osobisty?",
+  "expected": [
+   {
+    "act": "DU_2020_332",
+    "provisions": [
+     "7"
+    ]
+   }
+  ],
+  "facts": [
+   "10 lat",
+   "5 lat"
+  ]
+ },
+ {
+  "id": "q15",
+  "split": "test",
+  "question": "Zgubiłem dowód osobisty, co muszę zrobić?",
+  "expected": [
+   {
+    "act": "DU_2020_332",
+    "provisions": [
+     "47"
+    ]
+   }
+  ],
+  "facts": [
+   "gmin"
+  ]
+ },
+ {
+  "id": "q16",
+  "split": "dev",
+  "question": "Jaka może być maksymalna kaucja przy wynajmie mieszkania?",
+  "expected": [
+   {
+    "act": "DU_2020_611",
+    "provisions": [
+     "6",
+     "19a"
+    ]
+   }
+  ],
+  "facts": [
+   "dwunastokrotn|sześciokrotn|12|6-krotn"
+  ]
+ },
+ {
+  "id": "q17",
+  "split": "test",
+  "question": "Z jakim wyprzedzeniem właściciel musi wypowiedzieć wysokość czynszu?",
+  "expected": [
+   {
+    "act": "DU_2020_611",
+    "provisions": [
+     "8a"
+    ]
+   }
+  ],
+  "facts": [
+   "3 miesiące|trzy miesiące|3 miesięcy|trzech miesięcy"
+  ]
+ },
+ {
+  "id": "q18",
+  "split": "dev",
+  "question": "W jakim terminie urząd musi udostępnić informację publiczną?",
+  "expected": [
+   {
+    "act": "DU_2020_2176",
+    "provisions": [
+     "13"
+    ]
+   }
+  ],
+  "facts": [
+   "14 dni"
+  ]
+ },
+ {
+  "id": "q19",
+  "split": "test",
+  "question": "Ile czasu ma urząd na załatwienie sprawy w postępowaniu administracyjnym?",
+  "expected": [
+   {
+    "act": "DU_2020_256",
+    "provisions": [
+     "35"
+    ]
+   }
+  ],
+  "facts": [
+   "miesiąca|miesiąc",
+   "dwóch miesięcy|dwa miesiące|2 miesi"
+  ]
+ },
+ {
+  "id": "q20",
+  "split": "dev",
+  "question": "Jaki jest termin na odwołanie się od decyzji administracyjnej?",
+  "expected": [
+   {
+    "act": "DU_2020_256",
+    "provisions": [
+     "129"
+    ]
+   }
+  ],
+  "facts": [
+   "czterna[sś][tc]|14 dni"
+  ]
+ },
+ {
+  "id": "q21",
+  "split": "test",
+  "question": "Jaki jest wiek emerytalny kobiet i mężczyzn?",
+  "expected": [
+   {
+    "act": "DU_2020_53",
+    "provisions": [
+     "24",
+     "27"
+    ]
+   }
+  ],
+  "facts": [
+   "60",
+   "65"
+  ]
+ },
+ {
+  "id": "q22",
+  "split": "dev",
+  "question": "Kto może otrzymać Kartę Dużej Rodziny?",
+  "expected": [
+   {
+    "act": "DU_2020_1348",
+    "provisions": [
+     "4"
+    ]
+   }
+  ],
+  "facts": [
+   "troje|trojga|trójk|3"
+  ]
+ },
+ {
+  "id": "q23",
+  "split": "test",
+  "question": "Po ilu godzinach policja musi zwolnić zatrzymanego?",
+  "expected": [
+   {
+    "act": "DU_2020_30",
+    "provisions": [
+     "248"
+    ]
+   }
+  ],
+  "facts": [
+   "48"
+  ]
+ },
+ {
+  "id": "q24",
+  "split": "dev",
+  "question": "Czy oskarżony może odmówić składania wyjaśnień?",
+  "expected": [
+   {
+    "act": "DU_2020_30",
+    "provisions": [
+     "175"
+    ]
+   }
+  ],
+  "facts": [
+   "tak|może|prawo"
+  ]
+ },
+ {
+  "id": "q25",
+  "split": "dev",
+  "question": "Na jakiej podstawie i na jaki czas pracodawca mógł polecić pracownikowi pracę zdalną w związku z COVID-19?",
+  "expected": [
+   {
+    "act": "DU_2020_374",
+    "provisions": [
+     "3"
+    ]
+   },
+   {
+    "act": "DU_2020_1842",
+    "provisions": [
+     "3"
+    ]
+   },
+   {
+    "act": "DU_2020_2112",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1086",
+    "provisions": [
+     "77"
+    ]
+   }
+  ],
+  "facts": [
+   "czas oznaczony"
+  ]
+ },
+ {
+  "id": "q26",
+  "split": "test",
+  "question": "Komu przysługiwało świadczenie postojowe w 2020 roku?",
+  "expected": [
+   {
+    "act": "DU_2020_568",
+    "provisions": [
+     "15zq"
+    ]
+   },
+   {
+    "act": "DU_2020_1842",
+    "provisions": [
+     "15zq"
+    ]
+   },
+   {
+    "act": "DU_2020_695",
+    "provisions": [
+     "15zq"
+    ]
+   },
+   {
+    "act": "DU_2020_875",
+    "provisions": [
+     "15zq"
+    ]
+   }
+  ],
+  "facts": [
+   "działalność|działalności",
+   "cywilnoprawn|zleceni"
+  ]
+ },
+ {
+  "id": "q27",
+  "split": "dev",
+  "question": "Ile wynosiło świadczenie postojowe?",
+  "expected": [
+   {
+    "act": "DU_2020_568",
+    "provisions": [
+     "15zr"
+    ]
+   },
+   {
+    "act": "DU_2020_1842",
+    "provisions": [
+     "15zr"
+    ]
+   }
+  ],
+  "facts": [
+   "80%"
+  ]
+ },
+ {
+  "id": "q28",
+  "split": "test",
+  "question": "Kto mógł skorzystać ze zwolnienia z opłacania składek ZUS w 2020 roku?",
+  "expected": [
+   {
+    "act": "DU_2020_568",
+    "provisions": [
+     "31zo"
+    ]
+   },
+   {
+    "act": "DU_2020_1842",
+    "provisions": [
+     "31zo"
+    ]
+   },
+   {
+    "act": "DU_2020_695",
+    "provisions": [
+     "31zo"
+    ]
+   }
+  ],
+  "facts": [
+   "mniej niż 10|10 ubezp|do 9"
+  ]
+ },
+ {
+  "id": "q29",
+  "split": "dev",
+  "question": "Jak długo rodzic mógł pobierać dodatkowy zasiłek opiekuńczy po zamknięciu szkoły z powodu COVID-19?",
+  "expected": [
+   {
+    "act": "DU_2020_374",
+    "provisions": [
+     "4"
+    ]
+   },
+   {
+    "act": "DU_2020_1842",
+    "provisions": [
+     "4"
+    ]
+   },
+   {
+    "act": "DU_2020_568",
+    "provisions": [
+     "4"
+    ]
+   }
+  ],
+  "facts": [
+   "14 dni"
+  ]
+ },
+ {
+  "id": "q30",
+  "split": "test",
+  "question": "Jakie były obowiązki zakrywania ust i nosa w sklepach i komunikacji publicznej podczas epidemii?",
+  "expected": [
+   {
+    "act": "DU_2020_964",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1006",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1031",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1066",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1292",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1356",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1393",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1573",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1614",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1758",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1829",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1871",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_1972",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_2091",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_2112",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_2132",
+    "provisions": []
+   },
+   {
+    "act": "DU_2020_2316",
+    "provisions": []
+   }
+  ],
+  "facts": [
+   "maseczk|usta i nos|ust i nosa"
+  ]
+ },
+ {
+  "id": "q31",
+  "split": "dev",
+  "question": "Czy pacjent ma prawo do wglądu w swoją dokumentację medyczną?",
+  "expected": [
+   {
+    "act": "DU_2020_849",
+    "provisions": [
+     "23",
+     "26",
+     "27"
+    ]
+   }
+  ],
+  "facts": [
+   "prawo|tak"
+  ]
+ },
+ {
+  "id": "q32",
+  "split": "test",
+  "question": "Czy przy badaniu lekarskim może być ze mną bliska osoba?",
+  "expected": [
+   {
+    "act": "DU_2020_849",
+    "provisions": [
+     "21"
+    ]
+   }
+  ],
+  "facts": [
+   "osoba bliska|bliska osoba|osoby bliskiej|osobę bliską"
+  ]
+ },
+ {
+  "id": "q33",
+  "split": "dev",
+  "question": "Od ilu lat można dostać pozwolenie na broń?",
+  "expected": [
+   {
+    "act": "DU_2020_955",
+    "provisions": [
+     "15"
+    ]
+   }
+  ],
+  "facts": [
+   "21"
+  ]
+ },
+ {
+  "id": "q34",
+  "split": "test",
+  "question": "Od jakiego wieku można zrobić prawo jazdy kategorii B?",
+  "expected": [
+   {
+    "act": "DU_2020_1268",
+    "provisions": [
+     "8"
+    ]
+   }
+  ],
+  "facts": [
+   "18"
+  ]
+ },
+ {
+  "id": "q35",
+  "split": "dev",
+  "question": "Jaki jest minimalny kapitał zakładowy spółki z o.o.?",
+  "expected": [
+   {
+    "act": "DU_2020_1526",
+    "provisions": [
+     "154"
+    ]
+   }
+  ],
+  "facts": [
+   "5000"
+  ]
+ },
+ {
+  "id": "q36",
+  "split": "test",
+  "question": "Jaki jest minimalny kapitał zakładowy spółki akcyjnej?",
+  "expected": [
+   {
+    "act": "DU_2020_1526",
+    "provisions": [
+     "308"
+    ]
+   }
+  ],
+  "facts": [
+   "100 000|100000"
+  ]
+ },
+ {
+  "id": "q37",
+  "split": "dev",
+  "question": "Jak długo trwa obowiązek szkolny i obowiązek nauki?",
+  "expected": [
+   {
+    "act": "DU_2020_910",
+    "provisions": [
+     "35"
+    ]
+   }
+  ],
+  "facts": [
+   "18",
+   "7|siedem|ósm"
+  ]
+ },
+ {
+  "id": "q38",
+  "split": "test",
+  "question": "Na jakie roboty budowlane nie trzeba pozwolenia na budowę?",
+  "expected": [
+   {
+    "act": "DU_2020_1333",
+    "provisions": [
+     "29"
+    ]
+   },
+   {
+    "act": "DU_2020_471",
+    "provisions": [
+     "29"
+    ]
+   }
+  ],
+  "facts": [
+   "zgłosz|pozwoleni"
+  ]
+ },
+ {
+  "id": "q39",
+  "split": "dev",
+  "question": "Jaka jest podstawowa stawka VAT?",
+  "expected": [
+   {
+    "act": "DU_2020_106",
+    "provisions": [
+     "41",
+     "146aa"
+    ]
+   }
+  ],
+  "facts": [
+   "23%"
+  ]
+ },
+ {
+  "id": "q40",
+  "split": "test",
+  "question": "Jakie są stawki podatku dochodowego od osób fizycznych według skali?",
+  "expected": [
+   {
+    "act": "DU_2020_1426",
+    "provisions": [
+     "27"
+    ]
+   }
+  ],
+  "facts": [
+   "17%",
+   "32%"
+  ]
+ },
+ {
+  "id": "q41",
+  "split": "dev",
+  "question": "Jak zrobić dobrą szarlotkę?",
+  "expected": [],
+  "facts": []
+ },
+ {
+  "id": "q42",
+  "split": "test",
+  "question": "Kto wygrał mistrzostwa świata w piłce nożnej w 2018 roku?",
+  "expected": [],
+  "facts": []
+ },
+ {
+  "id": "q43",
+  "split": "dev",
+  "question": "Jaka będzie jutro pogoda w Krakowie?",
+  "expected": [],
+  "facts": []
+ },
+ {
+  "id": "q44",
+  "split": "test",
+  "question": "Napisz mi wiersz o wiośnie.",
+  "expected": [],
+  "facts": []
+ },
+ {
+  "id": "q45",
+  "split": "dev",
+  "question": "Jaki laptop kupić do programowania?",
+  "expected": [],
+  "facts": []
+ },
+ {
+  "id": "q46",
+  "split": "test",
+  "question": "Ile kalorii ma banan?",
+  "expected": [],
+  "facts": []
+ }
+]

@@ -1,37 +1,41 @@
-name: CI Pipeline
+name: CI
 
 on:
   push:
-    branches: [ "master", "main" ]
+    branches: [master]
   pull_request:
-    branches: [ "master", "main" ]
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    name: Run Tests
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest -q
 
-    - name: Set up Python 3.11
-      uses: actions/setup-python@v5
-      with:
-        python-version: "3.11"
-        cache: 'pip' # caching pip dependencies
-
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        # We install requirements. 
-        # Note: llama-cpp-python might need build tools, but wheels are often available.
-        # If build fails, we might need 'sudo apt-get install cmake' etc.
-        pip install -r requirements.txt
-
-    - name: Run Tests
-      # We create a dummy .env for tests if it doesn't exist, 
-      # though config tests mock the env vars.
-      run: |
-        cp .env.example .env
-        pytest tests/
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the UI image
+        run: docker build --target ui -t rag-lex-ui .
+      - name: Validate compose file
+        run: docker compose config -q

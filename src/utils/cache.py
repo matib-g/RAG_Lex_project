@@ -1,70 +1,46 @@
-"""
-Redis cache module for RAG responses.
-"""
-import os
-import json
+"""Optional Redis cache for complete answers. Without Redis the app simply works uncached."""
+
+from __future__ import annotations
+
 import hashlib
-from typing import Optional, Any
+import json
+import time
+
 import redis
+
+from src.utils.config import CACHE_TTL, REDIS_URL
 from src.utils.logger import setup_logger
 
 logger = setup_logger("cache")
 
-# Redis connection
-REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
-CACHE_TTL = int(os.getenv("CACHE_TTL", "3600"))  # 1 hour default
-
-_redis_client: Optional[redis.Redis] = None
+_RETRY_AFTER = 60.0
 
 
-def get_redis_client() -> Optional[redis.Redis]:
-    """Get or create Redis client."""
-    global _redis_client
-    if _redis_client is None:
+class AnswerCache:
+    def __init__(self, url: str = REDIS_URL, ttl: int = CACHE_TTL):
+        self.ttl = ttl
+        self._client = redis.from_url(url, decode_responses=True, socket_connect_timeout=1, socket_timeout=2)
+        self._down_until = 0.0
+
+    @staticmethod
+    def key(*parts) -> str:
+        """The key covers everything that affects the answer (question, model, index size...)."""
+        raw = json.dumps(parts, ensure_ascii=False, sort_keys=True)
+        return f"raglex:v2:{hashlib.sha256(raw.encode()).hexdigest()}"
+
+    def _call(self, func):
+        if time.monotonic() < self._down_until:
+            return None
         try:
-            _redis_client = redis.from_url(REDIS_URL, decode_responses=True)
-            _redis_client.ping()
-            logger.info(f"Connected to Redis at {REDIS_URL}")
-        except Exception as e:
-            logger.warning(f"Redis unavailable: {e}. Caching disabled.")
-            _redis_client = None
-    return _redis_client
+            return func()
+        except redis.RedisError as exc:
+            logger.warning("Redis unavailable (%s), caching paused for %ds", type(exc).__name__, _RETRY_AFTER)
+            self._down_until = time.monotonic() + _RETRY_AFTER
+            return None
 
+    def get(self, key: str) -> dict | None:
+        raw = self._call(lambda: self._client.get(key))
+        return json.loads(raw) if raw else None
 
-def generate_cache_key(query: str, top_k: int) -> str:
-    """Generate a unique cache key for a query."""
-    content = f"{query.strip().lower()}:{top_k}"
-    return f"rag:{hashlib.md5(content.encode()).hexdigest()}"
-
-
-def get_cache(key: str) -> Optional[dict]:
-    """Get cached response."""
-    client = get_redis_client()
-    if client is None:
-        return None
-    
-    try:
-        data = client.get(key)
-        if data:
-            logger.info(f"Cache HIT for key: {key[:20]}...")
-            return json.loads(data)
-    except Exception as e:
-        logger.warning(f"Cache get error: {e}")
-    
-    return None
-
-
-def set_cache(key: str, value: dict, ttl: int = None) -> bool:
-    """Store response in cache."""
-    client = get_redis_client()
-    if client is None:
-        return False
-    
-    try:
-        ttl = ttl or CACHE_TTL
-        client.setex(key, ttl, json.dumps(value))
-        logger.info(f"Cache SET for key: {key[:20]}... (TTL: {ttl}s)")
-        return True
-    except Exception as e:
-        logger.warning(f"Cache set error: {e}")
-        return False
+    def set(self, key: str, value: dict) -> None:
+        self._call(lambda: self._client.setex(key, self.ttl, json.dumps(value, ensure_ascii=False)))
