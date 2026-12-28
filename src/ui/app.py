@@ -46,7 +46,7 @@ def render_sources(sources: list[dict]) -> None:
             for s in group:
                 st.markdown(f"**[{s['id']}] {escape(s['label'])}** · {escape(s['act_title'])}")
                 status = s["status"] or "brak danych"
-                note = "" if s["in_force"] else " ⚠️ akt już nie obowiązuje"
+                note = f" ⚠️ {s['status_note']}" if s["status_note"] else ""
                 st.caption(f"{s['journal_ref']} · status aktu: {status}{note} · [zobacz w ISAP]({s['url']})")
                 st.text(s["text"])
 

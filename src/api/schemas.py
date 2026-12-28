@@ -30,6 +30,7 @@ class Source(BaseModel):
     section: str
     status: str
     in_force: bool
+    status_note: str = Field(description="Ostrzeżenie o aktualności tekstu, puste gdy nie jest potrzebne")
     url: str
     text: str
     similarity: float

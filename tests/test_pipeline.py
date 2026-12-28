@@ -1,6 +1,5 @@
-from src.rag.pipeline import RAGPipeline, mark_cited, unsupported_numbers
+from src.rag.pipeline import find_context, mark_cited, section_topic, unsupported_numbers
 from src.rag.prompts import NO_ANSWER
-from tests.conftest import FakeLLM
 
 
 class FakeCache:
@@ -42,10 +41,18 @@ def test_sources_are_limited_by_context_window(pipeline):
     assert "Pytanie: urlop" in messages[-1]["content"]
 
 
-def test_follow_up_is_rewritten(retriever):
-    pipeline = RAGPipeline(retriever, FakeLLM("Ile dni urlopu ma pracownik po 10 latach?"))
-    assert pipeline.condense("a po 10 latach?", ["Ile dni urlopu ma pracownik?"]).startswith("Ile dni urlopu")
-    assert pipeline.condense("Ile dni urlopu?", []) == "Ile dni urlopu?"
+def test_follow_up_is_linked_to_the_question_it_refers_to(pipeline):
+    history = ["Ile dni urlopu ma pracownik?", "a po 10 latach?"]
+    assert find_context("A na pół etatu?", history) == "Ile dni urlopu ma pracownik?"
+    assert (
+        find_context("Kto ją finansuje?", ["Kto dostanie Kartę Dużej Rodziny?"]) == "Kto dostanie Kartę Dużej Rodziny?"
+    )
+    assert find_context("Jaka jest stawka VAT?", history) == ""
+    assert find_context("a po 10 latach?", []) == ""
+
+    sources = next(pipeline.stream("a po 10 latach?", history=history))
+    assert sources["search_question"] == "Ile dni urlopu ma pracownik? a po 10 latach?"
+    assert sources["sources"][0]["label"] == "Art. 154"
 
 
 def test_second_identical_question_comes_from_cache(pipeline):
@@ -71,3 +78,10 @@ def test_numbers_missing_from_sources_are_reported():
     sources = [{"citation": "Art. 27", "amends": "", "text": "| 85 528 | 17% | 18,30 zł"}]
     answer = "1. Stawka to 17% do 85 528 zł [1], a potem 12% do 120.000 zł w 2020 r."
     assert unsupported_numbers(answer, "Podatek w 2020?", sources) == ["12", "120000"]
+
+
+def test_section_topic_drops_numbering():
+    assert section_topic("Tytuł III Spółki > Dział II Spółka akcyjna > Rozdział 1 Powstanie spółki") == (
+        "Spółka akcyjna, Powstanie spółki"
+    )
+    assert section_topic("") == ""

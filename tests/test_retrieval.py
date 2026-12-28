@@ -1,6 +1,7 @@
 from dataclasses import replace
 
-from src.data_ingestion.parser import parse_act
+from src.data_ingestion.parser import ActInfo, Chunk, parse_act
+from src.database.store import LegalStore
 from src.rag.retriever import HybridRetriever, expand_query
 from src.utils.text import lemmatize
 from tests.conftest import LABOUR_CODE, FakeEmbedder
@@ -28,6 +29,14 @@ def test_repealed_act_is_flagged(retriever):
     hit = retriever.search("świadczenie postojowe", top_k=1)[0]
     assert hit.label == "Art. 15zq"
     assert not hit.in_force
+    assert hit.status_note == "akt już nie obowiązuje"
+
+
+def test_replaced_consolidated_text_is_not_called_repealed(retriever):
+    hit = retriever.search("ile dni urlopu ma pracownik", top_k=1)[0]
+    old_text = replace(hit, act_type="Obwieszczenie", status="wygaśnięcie aktu")
+    assert old_text.in_force and "nowszy tekst jednolity" in old_text.status_note
+    assert not replace(old_text, act_type="Rozporządzenie").in_force
 
 
 def test_bm25_accepts_fts_syntax_in_question(store):
@@ -65,3 +74,32 @@ def test_identical_provision_from_two_acts_is_returned_once(store, retriever, la
     store.replace_acts([copy], chunks, FakeEmbedder().encode([c.search_text for c in chunks]))
     labels = [h.label for h in retriever.search("wymiar urlopu pracownika", top_k=5)]
     assert labels.count("Art. 154") == 1
+
+
+def test_temporary_provision_follows_the_article_it_changes(tmp_path):
+    info = ActInfo("DU", 2020, 106, title="Ustawa o podatku", type="Ustawa")
+    late = "Przepisy przejściowe"
+
+    def chunk(label, text, section=""):
+        provision = f"{info.act_id}:{label}"
+        return Chunk(f"{provision}:0", info.act_id, provision, label, info.title, section, "", text, 0)
+
+    chunks = [
+        chunk("Art. 41", "Art. 41. Stawka podatku wynosi 22%."),
+        chunk(
+            "Art. 146a",
+            "Art. 146a. W okresie od dnia 1 stycznia 2011 r. do dnia 31 grudnia 2018 r. "
+            "stawka, o której mowa w art. 41, wynosi 24%.",
+            late,
+        ),
+        chunk(
+            "Art. 146aa",
+            "Art. 146aa. W okresie od dnia 1 stycznia 2019 r. stawka, o której mowa w art. 41 ust. 1, wynosi 23%.",
+            late,
+        ),
+    ]
+    store = LegalStore(tmp_path / "index")
+    store.replace_acts([info], chunks, FakeEmbedder().encode([c.search_text for c in chunks]))
+    assert [o["label"] for o in store.get_overrides(info.act_id, "Art. 41")] == ["Art. 146aa"]
+    assert store.get_overrides(info.act_id, "Art. 4") == []
+    store.close()

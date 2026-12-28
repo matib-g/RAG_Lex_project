@@ -33,14 +33,4 @@ Art. 21. Wypożyczalnia prowadzi ewidencję sprzętu przez 6 lat.""",
     },
 ]
 
-CONDENSE_PROMPT = """Przekształć ostatnie pytanie użytkownika w samodzielne pytanie, zrozumiałe bez wcześniejszej rozmowy.
-Nie odpowiadaj na nie. Jeśli pytanie jest już samodzielne, przepisz je bez zmian. Zwróć tylko jedno pytanie.
-
-Wcześniejsze pytania:
-{history}
-
-Ostatnie pytanie: {question}
-
-Samodzielne pytanie:"""
-
 NO_ANSWER = "Nie znalazłem odpowiedzi w dostępnych przepisach."

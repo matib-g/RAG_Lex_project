@@ -6,6 +6,7 @@ copied or thrown away without any server.
 
 from __future__ import annotations
 
+import re
 import sqlite3
 import threading
 from collections.abc import Iterable
@@ -37,6 +38,10 @@ CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
 );
 """
 _CHROMA_BATCH = 5000
+
+_TEMPORARY = re.compile(
+    r"(?:Art\.\s*\S+\s*)?(?:1\.\s*)?W okresie od dnia \d+ \w+ \d{4} r\.(?: do dnia \d+ \w+ (?P<end>\d{4}))?"
+)
 
 
 class LegalStore:
@@ -155,6 +160,32 @@ class LegalStore:
                 "SELECT id, seq, text FROM chunks WHERE provision_id = ? ORDER BY seq", (provision_id,)
             ).fetchall()
         return [dict(r) for r in rows]
+
+    def get_overrides(self, act_id: str, label: str) -> list[dict]:
+        """Temporary provisions of the same act that change the given article.
+
+        The VAT Act is the best-known case: Art. 41 says 22%, but Art. 146aa replaces it with 23%.
+        """
+        if not label.startswith("Art. "):
+            return []
+        with self._lock:
+            rows = self.db.execute(
+                """SELECT c.*, a.publisher, a.year, a.pos, a.type, a.status, a.title AS full_title
+                   FROM chunks c JOIN acts a USING (act_id)
+                   WHERE c.act_id = ? AND c.label != ? AND c.text LIKE '%W okresie od dnia%'
+                     AND (c.section LIKE '%przejściow%' OR c.section LIKE '%epizodyczn%') ORDER BY c.id""",
+                (act_id, label),
+            ).fetchall()
+        reference = re.compile(rf"o któr\w+ mowa w art\. {re.escape(label[5:])}(?!\w)")
+        found = {}
+        for row in rows:
+            opening = _TEMPORARY.match(row["text"])
+            if not opening or not reference.search(row["text"]):
+                continue
+            if opening["end"] and int(opening["end"]) < row["year"]:
+                continue  # expired before the act was published
+            found.setdefault(row["provision_id"], dict(row))
+        return list(found.values())
 
     def stats(self) -> dict:
         with self._lock:

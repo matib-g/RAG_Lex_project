@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from src.models.llm import LlamaModel
-from src.rag.prompts import CONDENSE_PROMPT, EXAMPLE, NO_ANSWER, SYSTEM_PROMPT, USER_TEMPLATE
+from src.rag.prompts import EXAMPLE, NO_ANSWER, SYSTEM_PROMPT, USER_TEMPLATE
 from src.rag.retriever import Hit, HybridRetriever
 from src.utils.cache import AnswerCache
 from src.utils.config import MAX_GEN_TOKENS, TOP_K_RETRIEVAL
@@ -21,7 +21,15 @@ logger = setup_logger("rag_pipeline")
 MIN_RELEVANCE = 0.6  # reranker score
 MIN_SIMILARITY = 0.55  # cosine similarity, used without the reranker
 _TEMPLATE_RESERVE = 64
+_SECTION_NUMBER = re.compile(r"^(Księga|Część|Tytuł|Dział|Rozdział|Oddział)\s+\S+\s*", re.IGNORECASE)
 _CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
+
+
+# "a dla dziecka?", "i ile to trwa?"
+_CONTINUATION = re.compile(r"^(a|i|ale|oraz|no a|czyli)\s", re.IGNORECASE)
+# "kto ją finansuje?"; checked in short questions only, longer ones usually explain the pronoun
+_PRONOUN = re.compile(r"\b(ją|jej|jego|go|je|ich|nich|nim|niej|nią|tego|tej|tym|temu|to|wtedy)\b", re.IGNORECASE)
+_SHORT_QUESTION_WORDS = 6
 
 
 @dataclass
@@ -34,11 +42,34 @@ class Answer:
     timings: dict[str, float] = field(default_factory=dict)
 
 
+def is_follow_up(question: str) -> bool:
+    if _CONTINUATION.match(question.strip()):
+        return True
+    return len(question.split()) <= _SHORT_QUESTION_WORDS and bool(_PRONOUN.search(question))
+
+
+def find_context(question: str, history: list[str]) -> str:
+    """The earlier question a follow-up refers to, or "" when the question stands on its own.
+
+    Rewriting follow-ups with the LLM was tried first. The 8B model repeated short ones
+    unchanged, or replaced a self-contained question with the previous one.
+    """
+    if not is_follow_up(question):
+        return ""
+    return next((q.strip() for q in reversed(history) if not is_follow_up(q)), "")
+
+
 def is_on_topic(hits: list[Hit]) -> bool:
     scores = [h.relevance for h in hits if h.relevance is not None]
     if scores:
         return max(scores) >= MIN_RELEVANCE
     return any(h.similarity >= MIN_SIMILARITY for h in hits)
+
+
+def section_topic(section: str) -> str:
+    """ "Dział II Spółka akcyjna > Rozdział 1 Powstanie spółki" -> "Spółka akcyjna, Powstanie spółki"."""
+    names = (_SECTION_NUMBER.sub("", part) for part in section.split(" > ")[-2:])
+    return ", ".join(n for n in names if n)
 
 
 def source_dict(hit: Hit) -> dict:
@@ -53,6 +84,7 @@ def source_dict(hit: Hit) -> dict:
         "section": hit.section,
         "status": hit.status,
         "in_force": hit.in_force,
+        "status_note": hit.status_note,
         "url": hit.url,
         "text": hit.text,
         "similarity": round(hit.similarity, 4),
@@ -113,7 +145,9 @@ class RAGPipeline:
         blocks: list[str] = []
         used: list[Hit] = []
         for hit in hits:
-            about = f"{hit.act_title}, {hit.label}" + (f" ({hit.amends})" if hit.amends else "")
+            # The section often says what an article is about ("Spółka akcyjna"), its text does not.
+            about = ", ".join(p for p in (hit.act_title, section_topic(hit.section), hit.label) if p)
+            about += f" ({hit.amends})" if hit.amends else ""
             block = f"[{hit.rank}] {about}\n{hit.text}"
             cost = self.llm.count_tokens(block) + 2
             if cost > budget:
@@ -124,20 +158,12 @@ class RAGPipeline:
         user = USER_TEMPLATE.format(context="\n\n".join(blocks), question=question)
         return [{"role": "system", "content": SYSTEM_PROMPT}, *EXAMPLE, {"role": "user", "content": user}], used
 
-    def condense(self, question: str, history: list[str]) -> str:
-        """Turn a follow-up ("a ile dla mężczyzn?") into a question that can be searched for."""
-        if not history:
-            return question
-        prompt = CONDENSE_PROMPT.format(history="\n".join(f"- {q}" for q in history[-3:]), question=question)
-        rewritten = self.llm.generate([{"role": "user", "content": prompt}], max_tokens=80)
-        rewritten = rewritten.splitlines()[0].strip(' "„”') if rewritten else ""
-        return rewritten if 5 <= len(rewritten) <= 400 else question
-
     def stream(self, question: str, top_k: int = TOP_K_RETRIEVAL, history: list[str] | None = None) -> Iterator[dict]:
         """Yield "sources", then "token" events, then "done" with the final answer."""
         started = time.perf_counter()
         question = question.strip()
-        search_question = self.condense(question, history or [])
+        context = find_context(question, history or [])
+        search_question = f"{context} {question}" if context else question
 
         key = ""
         if self.cache:
@@ -161,7 +187,8 @@ class RAGPipeline:
             }
             return
 
-        messages, used = self.build_messages(search_question, hits)
+        prompt_question = f"{question} (chodzi o wcześniejsze pytanie: {context})" if context else question
+        messages, used = self.build_messages(prompt_question, hits)
         sources = [source_dict(h) for h in used]
         yield {"type": "sources", "sources": sources, "search_question": search_question}
 

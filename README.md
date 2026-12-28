@@ -11,7 +11,7 @@ Asystent, który odpowiada na pytania o polskie prawo i przy każdej odpowiedzi 
 ## Co potrafi
 
 - Odpowiada na pytania zadane zwykłym językiem i wskazuje konkretny artykuł z linkiem do ISAP.
-- Pokazuje status aktu (obowiązujący, uchylony) pobrany z API Sejmu i ostrzega, gdy akt już nie obowiązuje.
+- Pokazuje status aktu (obowiązujący, uchylony) pobrany z API Sejmu i ostrzega, gdy akt już nie obowiązuje albo ogłoszono nowszy tekst jednolity.
 - Rozumie pytania uzupełniające, na przykład „a po 10 latach pracy?".
 - Odmawia odpowiedzi na pytania niezwiązane z prawem, bez uruchamiania modelu językowego.
 - Strumieniuje odpowiedź na żywo i zapamiętuje ją w Redisie, jeśli jest dostępny.

@@ -51,6 +51,7 @@ class Hit:
     score: float
     similarity: float
     relevance: float | None = None  # reranker score, unbounded
+    act_type: str = ""
     rank: int = 0
     matched_ids: list[int] = field(default_factory=list)
 
@@ -70,8 +71,20 @@ class Hit:
         return f"https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=W{publisher}{year}{int(pos):07d}"
 
     @property
+    def superseded(self) -> bool:
+        """A consolidated text "expires" when a newer one is announced; the statute itself stays in force."""
+        return self.act_type.lower() == "obwieszczenie" and self.status.lower().startswith("wygaśnięcie")
+
+    @property
     def in_force(self) -> bool:
-        return not self.status.lower().startswith(_NOT_IN_FORCE)
+        return self.superseded or not self.status.lower().startswith(_NOT_IN_FORCE)
+
+    @property
+    def status_note(self) -> str:
+        """What the reader should know before relying on this text."""
+        if self.superseded:
+            return "ogłoszono nowszy tekst jednolity, sprawdź aktualne brzmienie"
+        return "" if self.in_force else "akt już nie obowiązuje"
 
 
 def expand_query(query: str) -> str:
@@ -126,7 +139,7 @@ class HybridRetriever:
             ranked, relevance = self._rerank(question, ranked[:RERANK_POOL])
             floor = max(relevance.values()) - MAX_RELEVANCE_GAP
             ranked = [items for items in ranked if relevance[items[0][1]["provision_id"]] >= floor]
-        ranked = self._without_duplicates(ranked)[:top_k]
+        ranked = self._with_overrides(self._without_duplicates(ranked)[:top_k])[:top_k]
         missing = [c["id"] for items in ranked for _, c in items if c["id"] not in similarity]
         similarity |= self.store.similarities(embedding, missing)
         hits = []
@@ -142,6 +155,7 @@ class HybridRetriever:
                     amends=best["amends"],
                     section=best["section"],
                     status=best["status"] or "",
+                    act_type=best["type"] or "",
                     text=self._provision_text(best["provision_id"], matched),
                     score=group_score(items),
                     similarity=max((similarity.get(i, 0.0) for i in matched), default=0.0),
@@ -164,6 +178,16 @@ class HybridRetriever:
                 seen.add(key)
                 unique.append(items)
         return unique
+
+    def _with_overrides(self, groups: list[list[tuple[float, dict]]]) -> list[list[tuple[float, dict]]]:
+        """Put temporary provisions that change an article right after that article."""
+        result: dict[str, list[tuple[float, dict]]] = {}
+        for items in groups:
+            score, chunk = items[0]
+            result.setdefault(chunk["provision_id"], items)
+            for override in self.store.get_overrides(chunk["act_id"], chunk["label"]):
+                result.setdefault(override["provision_id"], [(score, override)])
+        return list(result.values())
 
     def _rerank(self, question: str, groups: list[list[tuple[float, dict]]]) -> tuple[list, dict[str, float]]:
         """Order provisions by their best-matching chunk according to the cross-encoder."""
