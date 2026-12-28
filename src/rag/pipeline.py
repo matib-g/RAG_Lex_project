@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from src.models.llm import LlamaModel
-from src.rag.prompts import CONDENSE_PROMPT, NO_ANSWER, SYSTEM_PROMPT, USER_TEMPLATE
+from src.rag.prompts import CONDENSE_PROMPT, EXAMPLE, NO_ANSWER, SYSTEM_PROMPT, USER_TEMPLATE
 from src.rag.retriever import Hit, HybridRetriever
 from src.utils.cache import AnswerCache
 from src.utils.config import MAX_GEN_TOKENS, TOP_K_RETRIEVAL
@@ -73,6 +73,8 @@ def mark_cited(text: str, sources: list[dict]) -> str:
     text = _CITATION.sub(replace, text)
     for source in sources:
         source["cited"] = source["id"] in used
+    if used:  # the model sometimes appends the refusal sentence to a complete answer
+        text = text.replace(NO_ANSWER, "")
     return re.sub(r" +([.,])", r"\1", text).strip()
 
 
@@ -105,7 +107,9 @@ class RAGPipeline:
     def build_messages(self, question: str, hits: list[Hit]) -> tuple[list[dict], list[Hit]]:
         """Fit as many sources as the context window allows; return the ones that were used."""
         budget = self.llm.n_ctx - MAX_GEN_TOKENS - _TEMPLATE_RESERVE
-        budget -= self.llm.count_tokens(SYSTEM_PROMPT + USER_TEMPLATE + question)
+        budget -= self.llm.count_tokens(
+            SYSTEM_PROMPT + "".join(m["content"] for m in EXAMPLE) + USER_TEMPLATE + question
+        )
         blocks: list[str] = []
         used: list[Hit] = []
         for hit in hits:
@@ -118,7 +122,7 @@ class RAGPipeline:
             blocks.append(block)
             used.append(hit)
         user = USER_TEMPLATE.format(context="\n\n".join(blocks), question=question)
-        return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}], used
+        return [{"role": "system", "content": SYSTEM_PROMPT}, *EXAMPLE, {"role": "user", "content": user}], used
 
     def condense(self, question: str, history: list[str]) -> str:
         """Turn a follow-up ("a ile dla mężczyzn?") into a question that can be searched for."""

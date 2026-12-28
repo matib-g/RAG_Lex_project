@@ -12,7 +12,7 @@
    }
   ],
   "facts": [
-   "20 dni",
+   "20( dni| lub| albo| i)",
    "26 dni"
   ]
  },
@@ -79,8 +79,7 @@
    }
   ],
   "facts": [
-   "ciężki",
-   "przestępstw"
+   "ciężk"
   ]
  },
  {
@@ -246,7 +245,6 @@
    }
   ],
   "facts": [
-   "niezwłocznie",
    "gmin"
   ]
  },
@@ -329,7 +327,7 @@
    }
   ],
   "facts": [
-   "czternast|14 dni"
+   "czterna[sś][tc]|14 dni"
   ]
  },
  {

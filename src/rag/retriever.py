@@ -18,7 +18,7 @@ RRF_K = 10
 CANDIDATES = 200
 TEXT_WEIGHT = 0.5
 RERANK_POOL = 20  # provisions passed to the reranker
-MAX_RELEVANCE_GAP = 3.0  # provisions scored much lower than the best one only distract the LLM
+MAX_RELEVANCE_GAP = 1.5  # provisions scored much lower than the best one only distract the LLM
 RERANK_CHUNKS = 2  # best chunks of each provision that are scored
 
 # Colloquial abbreviations people type vs. the wording used in statutes.

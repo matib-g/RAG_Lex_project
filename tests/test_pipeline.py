@@ -35,11 +35,11 @@ def test_unrelated_question_is_declined_without_calling_the_model(pipeline):
 
 
 def test_sources_are_limited_by_context_window(pipeline):
-    pipeline.llm.n_ctx = 1000
+    pipeline.llm.n_ctx = 1250
     hits = pipeline.retriever.search("urlop dodatek świadczenie", top_k=5)
     messages, used = pipeline.build_messages("urlop", hits)
     assert len(used) < len(hits)
-    assert "Pytanie: urlop" in messages[1]["content"]
+    assert "Pytanie: urlop" in messages[-1]["content"]
 
 
 def test_follow_up_is_rewritten(retriever):
@@ -60,6 +60,11 @@ def test_mark_cited_handles_grouped_references():
     sources = [{"id": 1}, {"id": 2}]
     assert mark_cited("Tak [1, 2, 7].", sources) == "Tak [1, 2]."
     assert all(s["cited"] for s in sources)
+
+
+def test_refusal_appended_to_an_answer_is_removed():
+    assert mark_cited(f"Termin to 14 dni [1]. {NO_ANSWER}", [{"id": 1}]) == "Termin to 14 dni [1]."
+    assert mark_cited(NO_ANSWER, [{"id": 1}]) == NO_ANSWER
 
 
 def test_numbers_missing_from_sources_are_reported():

@@ -129,7 +129,7 @@ with st.sidebar:
         st.markdown(f"**Zakres:** Dziennik Ustaw {years}")
         st.markdown(f"**Akty prawne:** {index['acts']:,}".replace(",", " "))
         st.markdown(f"**Model:** {health['llm']}")
-    top_k = st.slider("Liczba przepisów dla modelu", 1, 10, 5)
+    top_k = st.slider("Maksymalna liczba źródeł", 1, 10, 5)
     if st.button("Nowa rozmowa", width="stretch"):
         st.session_state.messages = []
         st.rerun()
