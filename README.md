@@ -125,7 +125,7 @@ docker compose exec api python main.py ingest --year 2020 --limit 100
 docker compose restart api
 ```
 
-W kontenerze model działa na procesorze, więc na Macu odpowiedzi są wyraźnie wolniejsze niż przy uruchomieniu bezpośrednim. Porty zmienia się zmiennymi `API_PORT` i `UI_PORT`.
+Docker potrzebuje około 6 GB wolnej pamięci, a pierwszy start trwa kilka minut, bo pobierają się modele wyszukiwania. W kontenerze model działa na procesorze, więc na Macu odpowiedzi są wyraźnie wolniejsze niż przy uruchomieniu bezpośrednim. Porty zmienia się zmiennymi `API_PORT` i `UI_PORT`.
 
 ## Wiersz poleceń
 
