@@ -1,4 +1,4 @@
-from src.rag.pipeline import find_context, mark_cited, section_topic, unsupported_numbers
+from src.rag.pipeline import find_context, mark_cited, unsupported_numbers
 from src.rag.prompts import NO_ANSWER
 
 
@@ -78,10 +78,3 @@ def test_numbers_missing_from_sources_are_reported():
     sources = [{"citation": "Art. 27", "amends": "", "text": "| 85 528 | 17% | 18,30 zł"}]
     answer = "1. Stawka to 17% do 85 528 zł [1], a potem 12% do 120.000 zł w 2020 r."
     assert unsupported_numbers(answer, "Podatek w 2020?", sources) == ["12", "120000"]
-
-
-def test_section_topic_drops_numbering():
-    assert section_topic("Tytuł III Spółki > Dział II Spółka akcyjna > Rozdział 1 Powstanie spółki") == (
-        "Spółka akcyjna, Powstanie spółki"
-    )
-    assert section_topic("") == ""

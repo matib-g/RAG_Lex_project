@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from src.models.llm import LlamaModel
-from src.rag.prompts import EXAMPLE, NO_ANSWER, SYSTEM_PROMPT, USER_TEMPLATE
+from src.rag.prompts import EXAMPLE, FOLLOW_UP_TEMPLATE, NO_ANSWER, SYSTEM_PROMPT, USER_TEMPLATE
 from src.rag.retriever import Hit, HybridRetriever
 from src.utils.cache import AnswerCache
 from src.utils.config import MAX_GEN_TOKENS, TOP_K_RETRIEVAL
@@ -21,7 +21,6 @@ logger = setup_logger("rag_pipeline")
 MIN_RELEVANCE = 0.6  # reranker score
 MIN_SIMILARITY = 0.55  # cosine similarity, used without the reranker
 _TEMPLATE_RESERVE = 64
-_SECTION_NUMBER = re.compile(r"^(Księga|Część|Tytuł|Dział|Rozdział|Oddział)\s+\S+\s*", re.IGNORECASE)
 _CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 
 
@@ -64,12 +63,6 @@ def is_on_topic(hits: list[Hit]) -> bool:
     if scores:
         return max(scores) >= MIN_RELEVANCE
     return any(h.similarity >= MIN_SIMILARITY for h in hits)
-
-
-def section_topic(section: str) -> str:
-    """ "Dział II Spółka akcyjna > Rozdział 1 Powstanie spółki" -> "Spółka akcyjna, Powstanie spółki"."""
-    names = (_SECTION_NUMBER.sub("", part) for part in section.split(" > ")[-2:])
-    return ", ".join(n for n in names if n)
 
 
 def source_dict(hit: Hit) -> dict:
@@ -145,9 +138,7 @@ class RAGPipeline:
         blocks: list[str] = []
         used: list[Hit] = []
         for hit in hits:
-            # The section often says what an article is about ("Spółka akcyjna"), its text does not.
-            about = ", ".join(p for p in (hit.act_title, section_topic(hit.section), hit.label) if p)
-            about += f" ({hit.amends})" if hit.amends else ""
+            about = f"{hit.act_title}, {hit.label}" + (f" ({hit.amends})" if hit.amends else "")
             block = f"[{hit.rank}] {about}\n{hit.text}"
             cost = self.llm.count_tokens(block) + 2
             if cost > budget:
@@ -187,7 +178,7 @@ class RAGPipeline:
             }
             return
 
-        prompt_question = f"{question} (chodzi o wcześniejsze pytanie: {context})" if context else question
+        prompt_question = FOLLOW_UP_TEMPLATE.format(context=context, question=question) if context else question
         messages, used = self.build_messages(prompt_question, hits)
         sources = [source_dict(h) for h in used]
         yield {"type": "sources", "sources": sources, "search_question": search_question}

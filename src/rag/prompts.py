@@ -33,4 +33,6 @@ Art. 21. Wypożyczalnia prowadzi ewidencję sprzętu przez 6 lat.""",
     },
 ]
 
+FOLLOW_UP_TEMPLATE = "{question} (wcześniejsze pytanie: {context})"
+
 NO_ANSWER = "Nie znalazłem odpowiedzi w dostępnych przepisach."
